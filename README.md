@@ -121,6 +121,29 @@ cd C:\Agencia
 npx vercel web --prod
 ```
 
+## Releases en GitHub
+
+Regla del proyecto: **todo cambio publicado tiene su release**. No alcanza con hacer push.
+
+1. Commiteá y pusheá los cambios.
+2. Creá el tag con versión semántica (`vMAYOR.MENOR.PARCHE`).
+3. Publicá el release con notas en español.
+
+```powershell
+git add .
+git commit -m "Descripcion del cambio"
+git push origin main
+git tag v1.0.1
+git push origin v1.0.1
+gh release create v1.0.1 --title "v1.0.1 — Titulo corto" --notes "Que cambio y que se puede ver."
+```
+
+- **MAYOR:** rediseño o cambio que puede romper enlaces.
+- **MENOR:** página, sección o función nueva.
+- **PARCHE:** textos, precios, correcciones y ajustes.
+
+Los releases se ven en `https://github.com/mchavezvillalba732-svg/mchavezvillalba732-svg.github.io/releases`.
+
 ## Después de publicar
 
 - [ ] Probar la home, el menú mobile y el formulario en un celular real.
