@@ -2,7 +2,7 @@
 
 Sitio estático (HTML + CSS + JavaScript, sin build) para `digitalcaos.com.py`.
 
-**Estado:** construido y probado en desktop y mobile. Número de WhatsApp actualizado, catálogo de precios publicado. Falta publicar y conectar el dominio.
+**Estado:** construido y probado en desktop y mobile. Número de WhatsApp actualizado, catálogo de precios publicado. Vista previa en GitHub Pages: `https://mchavezvillalba732-svg.github.io/`. Falta conectar el dominio propio.
 
 ## Ver en local
 
@@ -29,6 +29,7 @@ Abrí `http://127.0.0.1:8090`. No abras los `.html` con doble clic: algunas ruta
 | `robots.txt`, `sitemap.xml` | SEO básico |
 | `_headers` | Cabeceras de seguridad para Netlify / Cloudflare Pages |
 | `.htaccess` | URLs limpias, HTTPS, 404 y cabeceras para hosting Apache / cPanel |
+| `.nojekyll` | Evita el procesamiento de Jekyll en GitHub Pages |
 
 ## Antes de publicar: obligatorio
 
@@ -76,6 +77,20 @@ Después abrí la home en un celular real y probá los botones de WhatsApp, los 
 ## Publicar
 
 El sitio no necesita build. Subí **el contenido de la carpeta `web`** (no la carpeta `web` adentro de otra) a la raíz del hosting.
+
+### GitHub Pages (vista previa)
+
+Publicado en `https://mchavezvillalba732-svg.github.io/` desde el repositorio `mchavezvillalba732-svg/mchavezvillalba732-svg.github.io` (rama `main`, raíz del repo). El archivo `.nojekyll` hace que GitHub Pages sirva el sitio tal cual.
+
+Para actualizar la vista previa, desde `C:\Agencia\web`:
+
+```powershell
+git add .
+git commit -m "Actualizar sitio"
+git push
+```
+
+GitHub Pages reconstruye solo en uno o dos minutos. La canonical y el sitemap siguen apuntando a `digitalcaos.com.py`; la URL de Pages es solo para revisar.
 
 ### Opción rápida: Netlify Drop
 
