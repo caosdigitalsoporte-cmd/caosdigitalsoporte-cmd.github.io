@@ -1,0 +1,142 @@
+# Web de Digital Caos
+
+Sitio estático (HTML + CSS + JavaScript, sin build) para `digitalcaos.com.py`.
+
+**Estado:** construido y probado en desktop y mobile. Número de WhatsApp actualizado, catálogo de precios publicado. Falta publicar y conectar el dominio.
+
+## Ver en local
+
+```powershell
+cd C:\Agencia\web
+python -m http.server 8090
+```
+
+Abrí `http://127.0.0.1:8090`. No abras los `.html` con doble clic: algunas rutas y el formulario funcionan mejor con un servidor local.
+
+## Estructura
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | Home: propuesta, problema, servicios, proceso, planes, demo, FAQ y contacto |
+| `catalogo.html` | Catálogo completo: servicios sueltos, paquetes, fundadores y comparación |
+| `diagnostico.html` | Formulario que arma un mensaje y abre WhatsApp (sin backend) |
+| `privacidad.html` | Política de privacidad (revisar con abogado antes de publicar) |
+| `404.html` | Página de error |
+| `assets/css/styles.css` | Sistema visual completo, responsive y accesible |
+| `assets/js/main.js` | Menú, tabs de la demo, animaciones, formulario y tablas de precios en mobile |
+| `assets/fonts/` | Sora e Inter self-hosted (sin pedidos a Google) |
+| `assets/img/` | Logo, isotipo, favicon y `og-image.png` (1200×630) |
+| `robots.txt`, `sitemap.xml` | SEO básico |
+| `_headers` | Cabeceras de seguridad para Netlify / Cloudflare Pages |
+| `.htaccess` | URLs limpias, HTTPS, 404 y cabeceras para hosting Apache / cPanel |
+
+## Antes de publicar: obligatorio
+
+### 1. Número de WhatsApp
+
+El sitio usa **+595 987 870 785**. El número internacional para los links es `595987870785` y aparece en:
+
+- `index.html`
+- `catalogo.html`
+- `diagnostico.html`
+- `privacidad.html`
+- `404.html`
+- `assets/js/main.js` (constante `WHATSAPP`)
+
+Si cambia, buscá y reemplazá en toda la carpeta `web`:
+
+| Buscar | Reemplazar por |
+|---|---|
+| `595987870785` | el nuevo número con código de país, sin `+` ni espacios |
+| `+595 987 870 785` | el nuevo número visible |
+
+Después abrí la home en un celular real y probá los botones de WhatsApp, los links de los planes, el catálogo y el formulario.
+
+### 2. Email y dominio
+
+- `hola@digitalcaos.com.py` se usa en el sitio, en el JSON-LD y en la política. Creá el correo antes de publicar.
+- `digitalcaos.com.py` aparece en `canonical`, Open Graph, `sitemap.xml`, `robots.txt` y JSON-LD. Si el dominio final es otro, reemplazalo en todos los archivos.
+- El teléfono ya está en el JSON-LD de la home como `"telephone": "+595987870785"`. Si cambia, actualizalo también ahí.
+
+### 3. Legal
+
+- Hacé revisar `privacidad.html` y `CONTRATO-BASE.md` por un abogado.
+- Actualizá la fecha de “Última actualización” en `privacidad.html` cuando cambies la política.
+- Si el sitio pasa a usar Google Analytics, Meta Pixel o formularios con backend, actualizá la política de privacidad y el aviso de cookies.
+
+### 4. Contenido pendiente
+
+- Casos de estudio y testimonios reales (hoy no hay; no inventar).
+- Links a Instagram/TikTok/Facebook cuando las cuentas estén reservadas.
+- Demos reales de bot cuando estén armadas. La home muestra una demo ilustrativa de chat, aclarada como ejemplo.
+- Fotos reales de negocios/clientes.
+- Dirección exacta o mapa, si se quiere mostrar.
+- Precios y banner de fundadores: revisar a los 3 meses o cuando terminen los 5 cupos. El catálogo completo está en `catalogo.html`.
+
+## Publicar
+
+El sitio no necesita build. Subí **el contenido de la carpeta `web`** (no la carpeta `web` adentro de otra) a la raíz del hosting.
+
+### Opción rápida: Netlify Drop
+
+1. Entrá a `https://app.netlify.com/drop`.
+2. Arrastrá la carpeta `C:\Agencia\web`.
+3. Probá la URL que te da Netlify.
+4. Agregá el dominio `digitalcaos.com.py` en **Domain settings** y seguí los pasos de DNS.
+
+### Cloudflare Pages
+
+1. Conectá el repositorio (o subí el proyecto).
+2. Build command: vacío.
+3. Output directory: `web`.
+4. Dominio personalizado: `digitalcaos.com.py`.
+
+### Hostinger / cPanel
+
+1. Entrá al administrador de archivos.
+2. Subí el contenido de `web` a `public_html` (incluí el archivo oculto `.htaccess`).
+3. Activá SSL. El `.htaccess` ya fuerza HTTPS, URLs limpias y la página 404.
+4. Verificá que `https://digitalcaos.com.py` cargue en la raíz del dominio.
+5. Si usás nginx en lugar de Apache, configurá aparte el `try_files` y las cabeceras.
+
+### Vercel
+
+```powershell
+cd C:\Agencia
+npx vercel web --prod
+```
+
+## Después de publicar
+
+- [ ] Probar la home, el menú mobile y el formulario en un celular real.
+- [ ] Probar todos los links de WhatsApp con mensajes precargados.
+- [ ] Verificar que `https://digitalcaos.com.py` cargue con candado.
+- [ ] Probar una URL inexistente y confirmar que aparezca `404.html`.
+- [ ] Dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
+- [ ] Crear/optimizar el Google Business Profile con la misma dirección y horario.
+- [ ] Pasar Lighthouse en mobile (accesibilidad y SEO).
+- [ ] Revisar que el correo `hola@` reciba mensajes.
+
+## Notas técnicas
+
+- **Sin dependencias:** no hay npm, frameworks ni build. Se puede editar con cualquier editor.
+- **Tipografías locales:** Sora (títulos) e Inter (texto), archivos `.woff2` en `assets/fonts`.
+- **Sin cookies ni rastreadores:** no hay analítica ni píxeles instalados.
+- **Formulario:** valida los campos con HTML/JS, arma el texto y abre `wa.me`. No guarda datos en el sitio.
+- **Accesibilidad:** skip link, foco visible, contraste, `prefers-reduced-motion`, navegación por teclado en tabs y menú.
+- **Cabeceras:** `_headers` lo aplican Netlify y Cloudflare Pages; `.htaccess` cubre Apache/cPanel. En nginx, configurá las cabeceras y las URLs limpias desde el servidor.
+- **OG image:** `assets/img/og-image.png` (1200×630). Si cambiás el número o la propuesta, podés regenerarla.
+
+## Paleta y tipografía
+
+| Token | Valor |
+|---|---|
+| Azul tinta | `#0B1B2B` |
+| Coral | `#FF5A3C` |
+| Blanco cálido | `#F7F3EE` |
+| Gris azulado | `#5B6675` (texto secundario) |
+| Verde petróleo | `#1FA69A` (checks) |
+| Títulos | Sora 500–700 |
+| Texto | Inter 400–600 |
+
+Las variables están al inicio de `assets/css/styles.css`.
