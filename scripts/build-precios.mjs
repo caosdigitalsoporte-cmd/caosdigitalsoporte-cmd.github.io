@@ -24,22 +24,6 @@ const CHECK_ICON =
 const ARROW_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-const ICONS = {
-  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
-  whatsapp:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.8-.8L3 21l1.9-5.1a8.4 8.4 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>',
-  google:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-  informes:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-  soporte:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
-  extras:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 3V7L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 7.5a6 6 0 0 1 0 9M17 5a10 10 0 0 1 0 14"/></svg>',
-  default:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>'
-};
-
 function fail(message) {
   throw new Error(message);
 }
@@ -64,28 +48,6 @@ function roundTo(value, step) {
   return Math.round(Number(value) / step) * step;
 }
 
-function pctSpan(values) {
-  const rounded = values.map((value) => Math.round(value));
-  const min = Math.min(...rounded);
-  const max = Math.max(...rounded);
-  return {
-    min,
-    max,
-    between: min === max ? `${min}%` : `entre ${min}% y ${max}%`
-  };
-}
-
-function fill(template, values) {
-  return String(template ?? '').replace(/\{(\w+)\}/g, (match, key) =>
-    Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match
-  );
-}
-
-function joinNames(names) {
-  if (names.length <= 1) return names[0] ?? '';
-  return `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
-}
-
 function validateAmount(value, label, allowNull = true) {
   if (value === null || value === undefined || value === '') {
     if (allowNull) return null;
@@ -98,6 +60,10 @@ function validateAmount(value, label, allowNull = true) {
   return number;
 }
 
+function whatsappLink(meta, text) {
+  return `https://wa.me/${meta.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
 function buildModel(raw) {
   if (!raw || typeof raw !== 'object') fail('La base de precios está vacía o no es un objeto JSON.');
   const meta = raw.meta;
@@ -108,126 +74,47 @@ function buildModel(raw) {
   const step = Number(meta.redondeo ?? DEFAULT_STEP);
   if (!Number.isFinite(step) || step <= 0) fail('"meta.redondeo" tiene que ser un número mayor que cero.');
 
-  const minimoMensual = Number(meta.minimoMensual ?? 0);
-  const minimoPaquete = Number(meta.minimoPaquete ?? 0);
+  const minimoPlan = Number(meta.minimoPlan ?? 3);
+  const minimoKit = Number(meta.minimoKit ?? 6);
   const avisoCancelacionDias = Number(meta.avisoCancelacionDias ?? 30);
-  if (!Number.isFinite(minimoMensual) || minimoMensual < 0) fail('"meta.minimoMensual" inválido.');
-  if (!Number.isFinite(minimoPaquete) || minimoPaquete < 0) fail('"meta.minimoPaquete" inválido.');
+  if (!Number.isFinite(minimoPlan) || minimoPlan < 0) fail('"meta.minimoPlan" inválido.');
+  if (!Number.isFinite(minimoKit) || minimoKit < 0) fail('"meta.minimoKit" inválido.');
   if (!Number.isFinite(avisoCancelacionDias) || avisoCancelacionDias < 0) fail('"meta.avisoCancelacionDias" inválido.');
 
   const fundadores = {
     cupos: Number(meta.fundadores?.cupos ?? 0),
     descuentoPorcentaje: Number(meta.fundadores?.descuentoPorcentaje ?? 0),
-    meses: Number(meta.fundadores?.meses ?? 0)
+    meses: Number(meta.fundadores?.meses ?? 0),
+    cuotasSinInteres: Number(meta.fundadores?.cuotasSinInteres ?? 0)
   };
   if (!Number.isFinite(fundadores.cupos) || fundadores.cupos < 0) fail('"meta.fundadores.cupos" inválido.');
   if (!Number.isFinite(fundadores.descuentoPorcentaje) || fundadores.descuentoPorcentaje < 0 || fundadores.descuentoPorcentaje > 100) {
     fail('"meta.fundadores.descuentoPorcentaje" tiene que estar entre 0 y 100.');
   }
   if (!Number.isFinite(fundadores.meses) || fundadores.meses < 0) fail('"meta.fundadores.meses" inválido.');
+  if (!Number.isFinite(fundadores.cuotasSinInteres) || fundadores.cuotasSinInteres < 0) fail('"meta.fundadores.cuotasSinInteres" inválido.');
   if (fundadores.cupos > 0 && fundadores.meses === 0) fail('La oferta de fundadores tiene cupos pero no tiene meses.');
-
-  if (!Array.isArray(raw.secciones) || !raw.secciones.length) fail('Falta "secciones" en data/precios.json.');
-  const sections = raw.secciones.map((section, index) => {
-    if (!section.id) fail(`La sección #${index + 1} no tiene "id".`);
-    if (!section.nombre) fail(`La sección "${section.id}" no tiene "nombre".`);
-    return {
-      ...section,
-      orden: Number(section.orden ?? index * 10)
-    };
-  });
-  const sectionIds = new Set();
-  for (const section of sections) {
-    if (sectionIds.has(section.id)) fail(`La sección "${section.id}" está repetida.`);
-    sectionIds.add(section.id);
-  }
-
-  if (!Array.isArray(raw.servicios) || !raw.servicios.length) fail('Falta "servicios" en data/precios.json.');
-  const services = raw.servicios.map((service, index) => {
-    if (!service.id) fail(`El servicio #${index + 1} no tiene "id".`);
-    if (!service.nombre) fail(`El servicio "${service.id}" no tiene "nombre".`);
-    if (!service.incluye) fail(`El servicio "${service.nombre}" no tiene "incluye".`);
-    if (!sectionIds.has(service.seccion)) fail(`El servicio "${service.nombre}" apunta a la sección inexistente "${service.seccion}".`);
-    const normalized = {
-      ...service,
-      unico: validateAmount(service.unico, `Servicio "${service.nombre}" (pago único)`),
-      mensual: validateAmount(service.mensual, `Servicio "${service.nombre}" (mensual)`),
-      orden: Number(service.orden ?? index * 10)
-    };
-    if (normalized.unico === null && normalized.mensual === null && !normalized.mensualTexto) {
-      fail(`El servicio "${service.nombre}" no tiene precio ni texto de incluido.`);
-    }
-    return normalized;
-  });
-  const serviceById = new Map();
-  for (const service of services) {
-    if (serviceById.has(service.id)) fail(`El servicio "${service.id}" está repetido.`);
-    serviceById.set(service.id, service);
-  }
-
-  function totalFor(items, mode, label) {
-    if (!Array.isArray(items)) fail(`${label}: falta la lista de "items".`);
-    let total = 0;
-    for (const item of items) {
-      const service = serviceById.get(item.servicio);
-      if (!service) fail(`${label}: el servicio "${item.servicio}" no existe.`);
-      const quantity = Number(item.cantidad ?? 1);
-      const factor = Number(item.factor ?? 1);
-      if (!Number.isFinite(quantity) || quantity < 0) fail(`${label}: cantidad inválida para "${service.nombre}".`);
-      if (!Number.isFinite(factor) || factor < 0) fail(`${label}: factor inválido para "${service.nombre}".`);
-
-      let price;
-      if (mode === 'mensual') {
-        price = item.soloUnico ? service.unico : service.mensual;
-      } else if (mode === 'unico') {
-        price = item.soloMensual ? service.mensual : service.unico;
-      } else {
-        if (item.soloMensual) price = service.mensual;
-        else if (item.soloUnico) price = service.unico;
-        else price = service.unico ?? service.mensual;
-      }
-
-      if (price === null || price === undefined) {
-        fail(`${label}: el servicio "${service.nombre}" no tiene precio para el cálculo (${mode}).`);
-      }
-      total += price * quantity * factor;
-    }
-    return total;
-  }
 
   if (!Array.isArray(raw.planes) || !raw.planes.length) fail('Falta "planes" en data/precios.json.');
   const plans = raw.planes.map((plan, index) => {
     if (!plan.id) fail(`El plan #${index + 1} no tiene "id".`);
     if (!plan.nombre) fail(`El plan "${plan.id}" no tiene "nombre".`);
-    if (!plan.descripcion) fail(`El plan "${plan.nombre}" no tiene "descripcion".`);
-    if (!Array.isArray(plan.caracteristicas)) fail(`El plan "${plan.nombre}" no tiene "caracteristicas".`);
-    if (!plan.mensual || !plan.activacion) fail(`El plan "${plan.nombre}" necesita "mensual" y "activacion".`);
+    if (!plan.para) fail(`El plan "${plan.nombre}" no tiene "para".`);
+    if (!plan.ideal) fail(`El plan "${plan.nombre}" no tiene "ideal".`);
+    if (!Array.isArray(plan.incluye) || !plan.incluye.length) fail(`El plan "${plan.nombre}" no tiene "incluye".`);
 
-    const monthlySeparate = totalFor(plan.mensual.items, 'mensual', `Plan ${plan.nombre} · mensual`);
-    const activationSeparate = totalFor(plan.activacion.items, 'unico', `Plan ${plan.nombre} · activación`);
-
-    const monthly = resolvePrice(plan.mensual, monthlySeparate, `Plan ${plan.nombre} · mensual`, step);
-    const activation = resolvePrice(plan.activacion, activationSeparate, `Plan ${plan.nombre} · activación`, step);
-
-    if (monthly <= 0) fail(`El plan "${plan.nombre}" quedó con mensualidad cero.`);
-    if (activation <= 0) fail(`El plan "${plan.nombre}" quedó con activación cero.`);
+    const mensual = validateAmount(plan.mensual, `Plan "${plan.nombre}" (mensual)`, false);
+    if (mensual <= 0) fail(`El plan "${plan.nombre}" quedó con mensualidad cero.`);
 
     const founderPrice =
       fundadores.cupos > 0 && fundadores.descuentoPorcentaje > 0
-        ? roundTo(monthly * (1 - fundadores.descuentoPorcentaje / 100), step)
+        ? roundTo(mensual * (1 - fundadores.descuentoPorcentaje / 100), step)
         : null;
 
     return {
       ...plan,
       orden: Number(plan.orden ?? index * 10),
-      monthly,
-      monthlySeparate,
-      monthlySeparateDisplay: roundTo(monthlySeparate, step),
-      monthlySavingsPct: monthlySeparate > 0 ? (1 - monthly / monthlySeparate) * 100 : 0,
-      activation,
-      activationSeparate,
-      activationSeparateDisplay: roundTo(activationSeparate, step),
-      activationSavingsPct: activationSeparate > 0 ? (1 - activation / activationSeparate) * 100 : 0,
+      mensual,
       founderPrice
     };
   });
@@ -239,102 +126,154 @@ function buildModel(raw) {
     planById.set(plan.id, plan);
   }
 
-  for (const plan of plans) {
-    if (!plan.heredaDe) continue;
-    if (plan.heredaDe === plan.id) fail(`El plan "${plan.nombre}" no puede heredar de sí mismo.`);
-    if (!planById.has(plan.heredaDe)) fail(`El plan "${plan.nombre}" hereda del plan inexistente "${plan.heredaDe}".`);
-  }
-
-  const tableRows = Array.isArray(raw.tablaPaquetes) ? raw.tablaPaquetes : [];
-
-  let comparison = null;
-  if (raw.comparacion) {
-    if (!raw.comparacion.competidor) fail('La comparación no tiene "competidor".');
-    const months = Number(raw.comparacion.meses ?? 0);
-    if (!Number.isFinite(months) || months <= 0) fail('La comparación no tiene "meses" válidos.');
-    if (!Array.isArray(raw.comparacion.filas)) fail('La comparación no tiene "filas".');
-    comparison = {
-      ...raw.comparacion,
-      meses: months,
-      titulo: raw.comparacion.titulo ?? 'Más servicios por menos, en {meses} meses.',
-      lead: raw.comparacion.lead ?? 'Comparación de costos a {meses} meses con {competidor}.',
-      nota: raw.comparacion.nota ?? '',
-      rows: raw.comparacion.filas.map((row, index) => {
-        if (!row.etiqueta) fail(`La fila #${index + 1} de la comparación no tiene "etiqueta".`);
-        return {
-          ...row,
-          total: roundTo(totalFor(row.items, 'auto', `Comparación · fila "${row.etiqueta}"`), step)
-        };
-      })
+  if (!Array.isArray(raw.altas) || !raw.altas.length) fail('Falta "altas" en data/precios.json.');
+  const altas = raw.altas.map((alta, index) => {
+    if (!alta.id) fail(`La alta #${index + 1} no tiene "id".`);
+    if (!alta.nombre) fail(`La alta "${alta.id}" no tiene "nombre".`);
+    if (!alta.descripcion) fail(`La alta "${alta.nombre}" no tiene "descripcion".`);
+    const precio = validateAmount(alta.precio, `Alta "${alta.nombre}"`, false);
+    if (precio <= 0) fail(`La alta "${alta.nombre}" quedó con precio cero.`);
+    return {
+      ...alta,
+      orden: Number(alta.orden ?? index * 10),
+      precio,
+      esInicial: Boolean(alta.esInicial),
+      separado: null,
+      ahorro: 0,
+      ahorroPct: 0
     };
+  });
+
+  altas.sort((a, b) => a.orden - b.orden);
+  const altaById = new Map();
+  for (const alta of altas) {
+    if (altaById.has(alta.id)) fail(`La alta "${alta.id}" está repetida.`);
+    altaById.set(alta.id, alta);
   }
 
-  const monthlySpan = pctSpan(plans.map((plan) => plan.monthlySavingsPct));
-  const activationSpan = pctSpan(plans.map((plan) => plan.activationSavingsPct));
+  for (const alta of altas) {
+    if (!Array.isArray(alta.incluyeAltas) || !alta.incluyeAltas.length) continue;
+    let separado = 0;
+    for (const id of alta.incluyeAltas) {
+      const included = altaById.get(id);
+      if (!included) fail(`La alta "${alta.nombre}" incluye la alta inexistente "${id}".`);
+      if (included.id === alta.id) fail(`La alta "${alta.nombre}" no puede incluirse a sí misma.`);
+      separado += included.precio;
+    }
+    alta.separado = separado;
+    alta.ahorro = Math.max(0, separado - alta.precio);
+    alta.ahorroPct = separado > 0 ? (1 - alta.precio / separado) * 100 : 0;
+  }
+
+  const initialAltas = altas.filter((alta) => alta.esInicial);
+  if (!initialAltas.length) fail('No hay ninguna alta marcada con "esInicial": true.');
+  const altaDesde = Math.min(...initialAltas.map((alta) => alta.precio));
+
+  if (!Array.isArray(raw.kits) || !raw.kits.length) fail('Falta "kits" en data/precios.json.');
+  const kits = raw.kits.map((kit, index) => {
+    if (!kit.id) fail(`El kit #${index + 1} no tiene "id".`);
+    if (!kit.nombre) fail(`El kit "${kit.id}" no tiene "nombre".`);
+    if (!kit.para) fail(`El kit "${kit.nombre}" no tiene "para".`);
+    if (!Array.isArray(kit.incluye) || !kit.incluye.length) fail(`El kit "${kit.nombre}" no tiene "incluye".`);
+    if (!Array.isArray(kit.incluyeAltas) || !kit.incluyeAltas.length) fail(`El kit "${kit.nombre}" no tiene "incluyeAltas".`);
+
+    const alta = validateAmount(kit.alta, `Kit "${kit.nombre}" (alta)`, false);
+    const mensual = validateAmount(kit.mensual, `Kit "${kit.nombre}" (mensual)`, false);
+    if (alta <= 0) fail(`El kit "${kit.nombre}" quedó con alta cero.`);
+    if (mensual <= 0) fail(`El kit "${kit.nombre}" quedó con mensualidad cero.`);
+
+    const founderPrice =
+      fundadores.cupos > 0 && fundadores.descuentoPorcentaje > 0
+        ? roundTo(mensual * (1 - fundadores.descuentoPorcentaje / 100), step)
+        : null;
+
+    let separado = 0;
+    for (const id of kit.incluyeAltas) {
+      const included = altaById.get(id);
+      if (!included) fail(`El kit "${kit.nombre}" incluye la alta inexistente "${id}".`);
+      separado += included.precio;
+    }
+
+    return {
+      ...kit,
+      orden: Number(kit.orden ?? index * 10),
+      alta,
+      mensual,
+      founderPrice,
+      separado,
+      ahorro: Math.max(0, separado - alta),
+      ahorroPct: separado > 0 ? (1 - alta / separado) * 100 : 0
+    };
+  });
+
+  kits.sort((a, b) => a.orden - b.orden);
+
+  if (!Array.isArray(raw.extras) || !raw.extras.length) fail('Falta "extras" en data/precios.json.');
+  const extras = raw.extras.map((extra, index) => {
+    if (!extra.id) fail(`El extra #${index + 1} no tiene "id".`);
+    if (!extra.nombre) fail(`El extra "${extra.id}" no tiene "nombre".`);
+    if (!extra.descripcion) fail(`El extra "${extra.nombre}" no tiene "descripcion".`);
+    if (!['mensual', 'hora'].includes(extra.tipo)) fail(`El extra "${extra.nombre}" tiene un "tipo" inválido.`);
+    const precio = validateAmount(extra.precio, `Extra "${extra.nombre}"`, false);
+    if (precio <= 0) fail(`El extra "${extra.nombre}" quedó con precio cero.`);
+    return {
+      ...extra,
+      orden: Number(extra.orden ?? index * 10),
+      precio
+    };
+  });
+
+  extras.sort((a, b) => a.orden - b.orden);
+
+  if (!Array.isArray(raw.crecimiento) || !raw.crecimiento.length) fail('Falta "crecimiento" en data/precios.json.');
+  const growth = raw.crecimiento.map((item, index) => {
+    if (!item.id) fail(`El producto de crecimiento #${index + 1} no tiene "id".`);
+    if (!item.nombre) fail(`El producto "${item.id}" no tiene "nombre".`);
+    if (!item.descripcion) fail(`El producto "${item.nombre}" no tiene "descripcion".`);
+    if (!Array.isArray(item.incluye) || !item.incluye.length) fail(`El producto "${item.nombre}" no tiene "incluye".`);
+    const alta = validateAmount(item.alta, `Producto "${item.nombre}" (alta)`, false);
+    const mensual = validateAmount(item.mensual, `Producto "${item.nombre}" (mensual)`);
+    if (alta <= 0) fail(`El producto "${item.nombre}" quedó con alta cero.`);
+    if (mensual !== null && mensual <= 0) fail(`El producto "${item.nombre}" quedó con mensualidad cero.`);
+    return {
+      ...item,
+      orden: Number(item.orden ?? index * 10),
+      alta,
+      mensual,
+      desde: Boolean(item.desde)
+    };
+  });
+
+  growth.sort((a, b) => a.orden - b.orden);
+
+  const planMin = Math.min(...plans.map((plan) => plan.mensual));
+  const planMax = Math.max(...plans.map((plan) => plan.mensual));
 
   return {
     meta: {
       ...meta,
-      minimoMensual,
-      minimoPaquete,
+      step,
+      minimoPlan,
+      minimoKit,
       avisoCancelacionDias,
-      fundadores,
-      step
+      fundadores
     },
-    sections: sections.sort((a, b) => a.orden - b.orden),
-    services,
-    serviceById,
     plans,
     planById,
-    tableRows,
-    comparison,
-    notaPaquetes: raw.notaPaquetes ?? '',
-    monthlySpan,
-    activationSpan
+    altas,
+    altaById,
+    altaDesde,
+    kits,
+    extras,
+    growth,
+    planMin,
+    planMax
   };
-}
-
-function resolvePrice(block, separate, label, step) {
-  const mode = block.modo;
-  if (mode === 'fijo') {
-    const fixed = validateAmount(block.precioFijo ?? block.precio, `${label} (precio fijo)`, false);
-    return fixed;
-  }
-  if (mode === 'descuento') {
-    const percentage = Number(block.descuentoPorcentaje);
-    if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
-      fail(`${label}: "descuentoPorcentaje" tiene que estar entre 0 y 100.`);
-    }
-    if (separate <= 0) fail(`${label}: la suma de servicios es cero y no se puede aplicar el descuento.`);
-    return roundTo(separate * (1 - percentage / 100), step);
-  }
-  fail(`${label}: modo "${mode}" desconocido. Usá "fijo" o "descuento".`);
-}
-
-function priceCell(value, unit, text) {
-  if (text) return `<td class="included cell-wrap">${esc(text)}</td>`;
-  if (value === null || value === undefined) return '<td class="na">—</td>';
-  const suffix = unit ? ` <small>${esc(unit)}</small>` : '';
-  return `<td class="price">${formatGs(value)}${suffix}</td>`;
-}
-
-function planFeatures(plan, planById) {
-  const features = [];
-  if (plan.heredaDe) {
-    const parent = planById.get(plan.heredaDe);
-    features.push(`Todo lo del Plan ${parent.nombre}`);
-  }
-  features.push(...plan.caracteristicas);
-  return features;
-}
-
-function whatsappLink(meta, text) {
-  return `https://wa.me/${meta.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
 function generateIndexLead(model) {
   const { meta } = model;
-  return `<p>Precios con IVA incluido. Los paquetes tienen mínimo de ${meta.minimoPaquete} meses y una activación única; los servicios sueltos, mínimo de ${meta.minimoMensual} meses pagados por adelantado. Elegí el que se ajuste a tu negocio; si no sabés, te ayudamos en el diagnóstico.</p>`;
+  return `<p>Precios con IVA incluido. Los planes tienen mínimo de ${meta.minimoPlan} meses; los kits, ${meta.minimoKit}. La alta se paga una sola vez y depende de lo que ya tengas. Si vendés menos de Gs. 10 millones al mes, no te vendemos un plan: te armamos una alta única y pagás solo los cambios que necesitás.</p>`;
 }
 
 function generateIndexFounder(model) {
@@ -345,9 +284,11 @@ function generateIndexFounder(model) {
   }
   const clients = offer.cupos === 1 ? 'cliente' : 'clientes';
   const months = offer.meses === 1 ? 'mes' : 'meses';
+  const installments =
+    offer.cuotasSinInteres > 1 ? ` y alta en ${offer.cuotasSinInteres} cuotas sin interés` : '';
   return [
     '<div class="founder-banner" data-reveal>',
-    `  <p><span class="founder-badge">Fundadores</span> <strong>Primeros ${offer.cupos} ${clients}: ${offer.descuentoPorcentaje}% de descuento los primeros ${offer.meses} ${months}.</strong></p>`,
+    `  <p><span class="founder-badge">Fundadores</span> <strong>Primeros ${offer.cupos} ${clients}: ${offer.descuentoPorcentaje}% de descuento los primeros ${offer.meses} ${months}${installments}.</strong></p>`,
     `  <a class="link-arrow" href="${whatsappLink(meta, 'Hola Digital Caos, quiero reservar un cupo fundador.')}" target="_blank" rel="noopener">`,
     '    Reservar mi cupo',
     `    ${ARROW_ICON}`,
@@ -356,64 +297,110 @@ function generateIndexFounder(model) {
   ].join('\n');
 }
 
+function generatePlanCard(plan, model, { cta, delay = 0 }) {
+  const { meta } = model;
+  const message = `Hola Digital Caos, me interesa el Plan ${plan.nombre} (${formatGs(plan.mensual)}/mes). ¿Me contás cómo empezar?`;
+  const buttonClass = plan.destacado ? 'btn btn--primary' : 'btn btn--ghost';
+  const lines = [];
+
+  lines.push(`<article class="plan${plan.destacado ? ' plan--featured' : ''}" data-reveal${delay ? ` style="--d: ${delay}ms"` : ''}>`);
+  if (plan.insignia) lines.push(`  <span class="plan-badge">${esc(plan.insignia)}</span>`);
+  lines.push(`  <h3 class="plan-name">${esc(plan.nombre)}</h3>`);
+  lines.push(`  <p class="plan-desc">${esc(plan.para)}</p>`);
+  lines.push(
+    `  <p class="plan-price"><span class="currency">Gs.</span> ${formatNumber(plan.mensual)} <span class="period">/mes</span></p>`
+  );
+  lines.push(`  <p class="plan-setup">Alta única aparte · desde ${formatGs(model.altaDesde)}</p>`);
+  lines.push(`  <p class="plan-ideal">${esc(plan.ideal)}</p>`);
+  lines.push('  <ul class="plan-features">');
+  for (const feature of plan.incluye) {
+    lines.push(`    <li>${CHECK_ICON}${esc(feature)}</li>`);
+  }
+  lines.push('  </ul>');
+  if (plan.nota) lines.push(`  <p class="plan-compare">${esc(plan.nota)}</p>`);
+  lines.push(
+    `  <a class="${buttonClass}" href="${whatsappLink(meta, message)}" target="_blank" rel="noopener">${cta} ${esc(plan.nombre)}</a>`
+  );
+  lines.push('</article>');
+  return lines.join('\n');
+}
+
 function generateIndexPlans(model) {
-  const { meta, plans, planById } = model;
   const lines = ['<div class="plans">'];
-
-  plans.forEach((plan, index) => {
-    const delay = index > 0 ? ` style="--d: ${index * 80}ms"` : '';
-    const buttonClass = plan.destacado ? 'btn btn--primary' : 'btn btn--ghost';
-    const message = `Hola Digital Caos, me interesa el Plan ${plan.nombre} (${formatGs(plan.monthly)}/mes). ¿Me contás cómo empezar?`;
-
-    lines.push(`  <article class="plan${plan.destacado ? ' plan--featured' : ''}" data-reveal${delay}>`);
-    if (plan.insignia) lines.push(`    <span class="plan-badge">${esc(plan.insignia)}</span>`);
-    lines.push(`    <h3 class="plan-name">${esc(plan.nombre)}</h3>`);
-    lines.push(`    <p class="plan-desc">${esc(plan.descripcion)}</p>`);
-    lines.push(
-      `    <p class="plan-price"><span class="currency">Gs.</span> ${formatNumber(plan.monthly)} <span class="period">/mes</span></p>`
-    );
-    lines.push(`    <p class="plan-setup">Activación única: ${formatGs(plan.activation)}</p>`);
-    lines.push(`    <p class="plan-compare">Por separado: ${formatGs(plan.monthlySeparateDisplay)}/mes</p>`);
-    lines.push('    <ul class="plan-features">');
-    for (const feature of planFeatures(plan, planById)) {
-      lines.push(`      <li>${CHECK_ICON}${esc(feature)}</li>`);
-    }
-    lines.push('    </ul>');
-    if (plan.nota) lines.push(`    <p class="plan-compare">${esc(plan.nota)}</p>`);
-    lines.push(
-      `    <a class="${buttonClass}" href="${whatsappLink(meta, message)}" target="_blank" rel="noopener">Empezar con ${esc(plan.nombre)}</a>`
-    );
-    lines.push('  </article>');
-    if (index < plans.length - 1) lines.push('');
+  model.plans.forEach((plan, index) => {
+    lines.push(generatePlanCard(plan, model, { cta: 'Empezar con', delay: index * 80 }));
+    if (index < model.plans.length - 1) lines.push('');
   });
-
   lines.push('</div>');
   return lines.join('\n');
 }
 
-function generateIndexFaqActivation(model) {
+function generateKitCard(kit, model, { href, cta, delay = 0, featureLimit = 5 }) {
+  const lines = [];
+  lines.push(`<article class="kit${kit.destacado ? ' kit--featured' : ''}" data-reveal${delay ? ` style="--d: ${delay}ms"` : ''}>`);
+  if (kit.insignia) lines.push(`  <span class="kit-badge">${esc(kit.insignia)}</span>`);
+  lines.push(`  <p class="kit-rubro">${esc(kit.para)}</p>`);
+  lines.push(`  <h3 class="kit-name">${esc(kit.nombre)}</h3>`);
+  lines.push(
+    `  <p class="kit-price"><span class="currency">Gs.</span> ${formatNumber(kit.alta)} <span class="period">de alta</span></p>`
+  );
+  lines.push(`  <p class="kit-monthly">+ ${formatGs(kit.mensual)}/mes</p>`);
+  if (kit.founderPrice !== null) {
+    lines.push(`  <p class="kit-founder">Fundadores: ${formatGs(kit.founderPrice)}/mes</p>`);
+  }
+  lines.push(`  <p class="kit-compare">Suelto: ${formatGs(kit.separado)} · ahorrás ${formatGs(kit.ahorro)}</p>`);
+  lines.push('  <ul class="plan-features kit-features">');
+  for (const feature of kit.incluye.slice(0, featureLimit)) {
+    lines.push(`    <li>${CHECK_ICON}${esc(feature)}</li>`);
+  }
+  lines.push('  </ul>');
+  const external = href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+  lines.push(`  <a class="btn btn--ghost" href="${href}"${external}>${esc(cta)}</a>`);
+  lines.push('</article>');
+  return lines.join('\n');
+}
+
+function generateIndexKits(model) {
+  const lines = ['<div class="kits">'];
+  model.kits.forEach((kit, index) => {
+    lines.push(
+      generateKitCard(kit, model, {
+        href: 'catalogo.html#kits',
+        cta: 'Ver el kit completo',
+        delay: index * 70,
+        featureLimit: 3
+      })
+    );
+    if (index < model.kits.length - 1) lines.push('');
+  });
+  lines.push('</div>');
+  return lines.join('\n');
+}
+
+function generateIndexFaqAlta(model) {
   const { meta } = model;
   const offer = meta.fundadores;
+  const base =
+    'La alta es el pago único por armar lo que tu negocio todavía no tiene: la web, el catálogo, la agenda, la ficha de Google o el WhatsApp ordenado. Después pagás solo la mensualidad.';
   if (!offer || offer.cupos <= 0 || offer.descuentoPorcentaje <= 0) {
-    return '<p>Es el pago único por armar la web, configurar el bot y dejar todo funcionando.</p>';
+    return `<p>${base}</p>`;
   }
-  const clients = offer.cupos === 1 ? 'cliente' : 'clientes';
   const months = offer.meses === 1 ? 'mes' : 'meses';
-  return `<p>Es el pago único por armar la web, configurar el bot y dejar todo funcionando. Los primeros ${offer.cupos} ${clients} fundadores tienen ${offer.descuentoPorcentaje}% de descuento en la mensualidad durante los primeros ${offer.meses} ${months}.</p>`;
+  const installments =
+    offer.cuotasSinInteres > 1 ? ` y podés pagar la alta en ${offer.cuotasSinInteres} cuotas sin interés` : '';
+  return `<p>${base} Los primeros ${offer.cupos} clientes fundadores tienen ${offer.descuentoPorcentaje}% de descuento en la mensualidad durante los primeros ${offer.meses} ${months}${installments}.</p>`;
 }
 
 function generateIndexFaqPlazos(model) {
   const { meta } = model;
-  return `<p>Los paquetes tienen mínimo de ${meta.minimoPaquete} meses; los servicios sueltos, mínimo de ${meta.minimoMensual} meses pagados por adelantado. Después se renuevan mes a mes y podés cancelar con ${meta.avisoCancelacionDias} días de aviso.</p>`;
+  return `<p>Los planes tienen mínimo de ${meta.minimoPlan} meses; los kits, ${meta.minimoKit}. Después se renuevan mes a mes y podés cancelar con ${meta.avisoCancelacionDias} días de aviso. La alta se paga una sola vez.</p>`;
 }
 
 function generateCatalogLead(model) {
-  const { meta } = model;
-  return `<p class="lead">Precios en guaraníes, IVA incluido. Cada servicio se contrata por separado o dentro de un paquete. Las mensualidades tienen mínimo de ${meta.minimoMensual} meses y se pagan por adelantado.</p>`;
+  return '<p class="lead">Precios en guaraníes, IVA incluido. Podés empezar con un plan mensual, un kit por rubro o una alta única. La pauta publicitaria se paga aparte y los cambios extra tienen precio claro.</p>';
 }
 
 function generateCatalogIntro(model) {
-  const { meta } = model;
   return [
     '<div class="catalog-intro">',
     '  <div class="catalog-fact">',
@@ -421,139 +408,225 @@ function generateCatalogIntro(model) {
     '    <span>Todos los precios están en guaraníes y ya incluyen IVA.</span>',
     '  </div>',
     '  <div class="catalog-fact">',
-    `    <strong>Mínimo ${meta.minimoMensual} meses</strong>`,
-    '    <span>En servicios mensuales sueltos, pagados por adelantado.</span>',
+    `    <strong>Planes desde ${formatGs(model.planMin)}/mes</strong>`,
+    '    <span>Para negocios que venden desde Gs. 10 millones al mes.</span>',
     '  </div>',
     '  <div class="catalog-fact">',
-    `    <strong>Mínimo ${meta.minimoPaquete} meses</strong>`,
-    '    <span>En paquetes, con una activación única al inicio.</span>',
+    '    <strong>Alta única</strong>',
+    '    <span>Se paga una vez. Después solo la mensualidad.</span>',
     '  </div>',
     '</div>'
   ].join('\n');
 }
 
-function generateCatalogServices(model) {
-  const { sections, services } = model;
-  const web = model.serviceById.get('web-1');
-  const hosting = model.serviceById.get('hosting');
-  const intro =
-    web && hosting && web.unico !== null && hosting.mensual !== null
-      ? `La web sola cuesta ${formatGs(web.unico)} una vez más ${formatGs(hosting.mensual)} al mes; el resto se suma solo si el negocio lo necesita.`
-      : 'Cada servicio se contrata por separado y se suma solo si el negocio lo necesita.';
-
+function generateCatalogPlans(model) {
+  const { meta } = model;
   const lines = [
-    '<!-- Servicios por separado -->',
-    '<section class="section catalog-section" id="servicios">',
+    '<!-- Planes mensuales -->',
+    '<section class="section section--paper catalog-section" id="planes">',
     '  <div class="wrap">',
     '    <div class="section-head" data-reveal>',
-    '      <p class="eyebrow">Servicios por separado</p>',
-    '      <h2>Armá tu combo.</h2>',
-    `      <p>${esc(intro)}</p>`,
-    '    </div>'
+    '      <p class="eyebrow">Planes mensuales</p>',
+    '      <h2>Elegí cuánto querés delegar.</h2>',
+    '      <p>Cuatro niveles, un solo proveedor. Todos incluyen hosting, WhatsApp, Google y soporte; cambia cuánto hacemos por vos.</p>',
+    '    </div>',
+    '',
+    '<div class="plans">'
   ];
 
-  for (const section of sections) {
-    const items = services
-      .filter((service) => service.seccion === section.id)
-      .sort((a, b) => a.orden - b.orden);
-    if (!items.length) continue;
+  model.plans.forEach((plan, index) => {
+    lines.push(generatePlanCard(plan, model, { cta: 'Quiero el plan', delay: index * 80 }));
+    if (index < model.plans.length - 1) lines.push('');
+  });
 
-    const label = section.aria ?? `Precios de ${section.nombre}`;
-    lines.push('');
-    lines.push(`    <article class="catalog-block" id="${esc(section.id)}" data-reveal>`);
-    lines.push('      <div class="catalog-block-head">');
-    lines.push('        <div class="catalog-block-icon">');
-    lines.push(`          ${ICONS[section.icono] ?? ICONS.default}`);
-    lines.push('        </div>');
-    lines.push('        <div>');
-    lines.push(`          <h3>${esc(section.nombre)}</h3>`);
-    lines.push(`          <p>${esc(section.descripcion ?? '')}</p>`);
-    lines.push('        </div>');
-    lines.push('      </div>');
-    lines.push(`      <div class="table-wrap" role="region" aria-label="${esc(label)}" tabindex="0">`);
-    lines.push('        <table class="price-table services-table">');
-    lines.push(`          <caption>${esc(label)}</caption>`);
-    lines.push('          <thead>');
-    lines.push('            <tr>');
-    lines.push('              <th scope="col">Servicio</th>');
-    lines.push('              <th scope="col">Incluye</th>');
-    lines.push('              <th scope="col">Pago único</th>');
-    lines.push('              <th scope="col">Mensual</th>');
-    lines.push('            </tr>');
-    lines.push('          </thead>');
-    lines.push('          <tbody>');
-    for (const service of items) {
-      lines.push('            <tr>');
-      lines.push(`              <th scope="row">${esc(service.nombre)}</th>`);
-      lines.push(`              <td>${esc(service.incluye)}</td>`);
-      lines.push(`              ${priceCell(service.unico, service.unidad)}`);
-      lines.push(`              ${priceCell(service.mensual, service.unidad, service.mensualTexto)}`);
-      lines.push('            </tr>');
-    }
-    lines.push('          </tbody>');
-    lines.push('        </table>');
-    lines.push('      </div>');
-    lines.push('    </article>');
-  }
-
+  lines.push('</div>');
+  lines.push('');
+  lines.push(
+    `    <p class="catalog-note"><strong>La alta se paga una sola vez</strong> y depende de lo que ya tengas. Si vendés menos de Gs. 10 millones al mes, no te vendemos un plan: te armamos una alta única y pagás los cambios que necesitás. Los planes tienen mínimo de ${meta.minimoPlan} meses.</p>`
+  );
   lines.push('  </div>');
   lines.push('</section>');
   return lines.join('\n');
 }
 
-function generateCatalogPackages(model) {
-  const { meta, plans, tableRows, monthlySpan, activationSpan } = model;
-  const names = plans.map((plan) => plan.nombre);
+function generateCatalogAltas(model) {
   const lines = [
-    '<!-- Paquetes -->',
-    '<section class="section section--paper catalog-section" id="paquetes">',
+    '<!-- Altas únicas -->',
+    '<section class="section catalog-section" id="altas">',
     '  <div class="wrap">',
     '    <div class="section-head" data-reveal>',
-    '      <p class="eyebrow">Paquetes</p>',
-    '      <h2>Más servicios, menos precio.</h2>',
-    `      <p>Juntar los servicios en un paquete ahorra ${monthlySpan.between} por mes y ${activationSpan.between} en la activación. Mínimo de ${meta.minimoPaquete} meses.</p>`,
+    '      <p class="eyebrow">Altas únicas</p>',
+    '      <h2>Lo que se arma una vez y queda.</h2>',
+    '      <p>Se paga una sola vez. Después solo la mensualidad del plan o kit que elijas. Se pueden combinar entre sí.</p>',
     '    </div>',
     '',
     '    <div class="catalog-block" data-reveal>',
-    '      <div class="table-wrap" role="region" aria-label="Comparación de paquetes" tabindex="0">',
-    '        <table class="price-table package-table">',
-    `          <caption>Comparación de paquetes ${esc(joinNames(names))}</caption>`,
+    '      <div class="table-wrap" role="region" aria-label="Precios de altas únicas" tabindex="0">',
+    '        <table class="price-table services-table altas-table">',
+    '          <caption>Altas únicas</caption>',
     '          <thead>',
     '            <tr>',
-    '              <th scope="col">Incluye</th>'
+    '              <th scope="col">Alta</th>',
+    '              <th scope="col">Qué incluye</th>',
+    '              <th scope="col">Precio único</th>',
+    '            </tr>',
+    '          </thead>',
+    '          <tbody>'
   ];
 
-  for (const plan of plans) {
-    const tag = plan.insignia ? `<span class="plan-tag">${esc(plan.insignia)}</span>` : '';
-    lines.push(`              <th scope="col">${esc(plan.nombre)}${tag}</th>`);
-  }
-
-  lines.push('            </tr>');
-  lines.push('          </thead>');
-  lines.push('          <tbody>');
-
-  for (const row of tableRows) {
+  for (const alta of model.altas) {
+    const bundle =
+      alta.separado !== null
+        ? `<small>Suelto: ${formatGs(alta.separado)} · ahorrás ${formatGs(alta.ahorro)}</small>`
+        : '';
     lines.push('            <tr>');
-    lines.push(`              <th scope="row">${esc(row.etiqueta)}</th>`);
-    for (const plan of plans) {
-      const value = row.valores?.[plan.id];
-      lines.push(value === undefined || value === null || value === '—' ? '              <td class="na">—</td>' : `              <td>${esc(value)}</td>`);
-    }
+    lines.push(`              <th scope="row">${esc(alta.nombre)}</th>`);
+    lines.push(`              <td data-label="Qué incluye">${esc(alta.descripcion)}</td>`);
+    lines.push(`              <td class="price" data-label="Precio único">${formatGs(alta.precio)}${bundle}</td>`);
     lines.push('            </tr>');
   }
 
-  const priceRows = [
-    ['Precio mensual del paquete', plans.map((plan) => formatGs(plan.monthly))],
-    ['Mensual si se compra por separado', plans.map((plan) => formatGs(plan.monthlySeparateDisplay))],
-    ['Activación del paquete (única)', plans.map((plan) => formatGs(plan.activation))],
-    ['Activación si se compra por separado', plans.map((plan) => formatGs(plan.activationSeparateDisplay))]
+  lines.push('          </tbody>');
+  lines.push('        </table>');
+  lines.push('      </div>');
+  lines.push('    </div>');
+  lines.push('');
+  lines.push(
+    '    <p class="catalog-note">La alta inicial más económica es <strong>Que te encuentren</strong>, con la ficha de Google. Si ya tenés web y WhatsApp en orden, podés arrancar solo con la mensualidad.</p>'
+  );
+  lines.push('  </div>');
+  lines.push('</section>');
+  return lines.join('\n');
+}
+
+function generateCatalogKits(model) {
+  const { meta } = model;
+  const lines = [
+    '<!-- Kits por rubro -->',
+    '<section class="section section--paper catalog-section" id="kits">',
+    '  <div class="wrap">',
+    '    <div class="section-head" data-reveal>',
+    '      <p class="eyebrow">Kits por rubro</p>',
+    '      <h2>Tu negocio, con su kit puesto.</h2>',
+    '      <p>La alta y la mensualidad armadas para un rubro específico. Si tu negocio no entra en ninguno, se arma un combo con altas sueltas.</p>',
+    '    </div>',
+    '',
+    '<div class="kits">'
   ];
 
-  for (const [label, values] of priceRows) {
-    lines.push('            <tr class="price-row">');
-    lines.push(`              <th scope="row">${label}</th>`);
-    for (const value of values) {
-      lines.push(`              <td>${value}</td>`);
+  model.kits.forEach((kit, index) => {
+    lines.push(
+      generateKitCard(kit, model, {
+        href: whatsappLink(meta, `Hola Digital Caos, me interesa el kit ${kit.nombre} (${formatGs(kit.alta)} de alta + ${formatGs(kit.mensual)}/mes). ¿Me contás cómo empezar?`),
+        cta: 'Quiero este kit',
+        delay: index * 70,
+        featureLimit: 5
+      })
+    );
+    if (index < model.kits.length - 1) lines.push('');
+  });
+
+  lines.push('</div>');
+  lines.push('');
+  const installments =
+    meta.fundadores.cuotasSinInteres > 1
+      ? ` La alta se puede pagar en ${meta.fundadores.cuotasSinInteres} cuotas sin interés con los cupos fundadores.`
+      : '';
+  lines.push(
+    `    <p class="catalog-note">Los kits tienen mínimo de ${meta.minimoKit} meses.${installments} La columna "suelto" suma las altas que incluye el kit, sin descuento.</p>`
+  );
+  lines.push('  </div>');
+  lines.push('</section>');
+  return lines.join('\n');
+}
+
+function generateCatalogExtras(model) {
+  const lines = [
+    '<!-- Extras -->',
+    '<section class="section catalog-section" id="extras">',
+    '  <div class="wrap">',
+    '    <div class="section-head" data-reveal>',
+    '      <p class="eyebrow">Extras</p>',
+    '      <h2>Lo que se suma cuando hace falta.</h2>',
+    '      <p>Precios por mes o por hora. Se agregan a cualquier plan o kit, sin renegociar todo.</p>',
+    '    </div>',
+    '',
+    '    <div class="catalog-block" data-reveal>',
+    '      <div class="table-wrap" role="region" aria-label="Precios de extras" tabindex="0">',
+    '        <table class="price-table services-table extras-table">',
+    '          <caption>Extras</caption>',
+    '          <thead>',
+    '            <tr>',
+    '              <th scope="col">Extra</th>',
+    '              <th scope="col">Qué es</th>',
+    '              <th scope="col">Precio</th>',
+    '            </tr>',
+    '          </thead>',
+    '          <tbody>'
+  ];
+
+  for (const extra of model.extras) {
+    const unit = extra.tipo === 'mensual' ? 'por mes' : 'por hora';
+    lines.push('            <tr>');
+    lines.push(`              <th scope="row">${esc(extra.nombre)}</th>`);
+    lines.push(`              <td data-label="Qué es">${esc(extra.descripcion)}</td>`);
+    lines.push(`              <td class="price" data-label="Precio">${formatGs(extra.precio)} <small>${unit}</small></td>`);
+    lines.push('            </tr>');
+  }
+
+  lines.push('          </tbody>');
+  lines.push('        </table>');
+  lines.push('      </div>');
+  lines.push('    </div>');
+  lines.push('  </div>');
+  lines.push('</section>');
+  return lines.join('\n');
+}
+
+function generateCatalogGrowth(model) {
+  const lines = [
+    '<!-- Crecimiento -->',
+    '<section class="section section--paper catalog-section" id="crecimiento">',
+    '  <div class="wrap">',
+    '    <div class="section-head" data-reveal>',
+    '      <p class="eyebrow">Crecimiento</p>',
+    '      <h2>Para el siguiente salto.</h2>',
+    '      <p>Cuando lo básico ya funciona y querés vender más, salir primero en tu zona o automatizar el seguimiento.</p>',
+    '    </div>',
+    '',
+    '    <div class="catalog-block" data-reveal>',
+    '      <div class="table-wrap" role="region" aria-label="Precios de productos de crecimiento" tabindex="0">',
+    '        <table class="price-table growth-table">',
+    '          <caption>Productos de crecimiento</caption>',
+    '          <thead>',
+    '            <tr>',
+    '              <th scope="col">Producto</th>',
+    '              <th scope="col">Qué incluye</th>',
+    '              <th scope="col">Alta única</th>',
+    '              <th scope="col">Mensual</th>',
+    '            </tr>',
+    '          </thead>',
+    '          <tbody>'
+  ];
+
+  for (const item of model.growth) {
+    lines.push('            <tr>');
+    lines.push(`              <th scope="row">${esc(item.nombre)}</th>`);
+    lines.push('              <td data-label="Qué incluye">');
+    lines.push(`                <p class="cell-desc">${esc(item.descripcion)}</p>`);
+    lines.push('                <ul class="cell-list">');
+    for (const feature of item.incluye) {
+      lines.push(`                  <li>${esc(feature)}</li>`);
+    }
+    lines.push('                </ul>');
+    lines.push('              </td>');
+    lines.push(
+      `              <td class="price" data-label="Alta única">${item.desde ? 'Desde ' : ''}${formatGs(item.alta)}</td>`
+    );
+    if (item.mensual === null) {
+      lines.push('              <td class="na" data-label="Mensual">—</td>');
+    } else {
+      lines.push(`              <td class="price" data-label="Mensual">${formatGs(item.mensual)}</td>`);
     }
     lines.push('            </tr>');
   }
@@ -562,25 +635,27 @@ function generateCatalogPackages(model) {
   lines.push('        </table>');
   lines.push('      </div>');
   lines.push('    </div>');
-
-  if (model.notaPaquetes) {
-    lines.push('');
-    lines.push(`    <p class="catalog-note">${esc(model.notaPaquetes)}</p>`);
-  }
-
+  lines.push('');
+  lines.push(
+    '    <p class="catalog-note">La pauta publicitaria se paga aparte. Los sistemas a medida se presupuestan según alcance; el mantenimiento se cotiza por hora o con un plan aparte.</p>'
+  );
   lines.push('  </div>');
   lines.push('</section>');
   return lines.join('\n');
 }
 
 function generateCatalogFounders(model) {
-  const { meta, plans } = model;
+  const { meta } = model;
   const offer = meta.fundadores;
   if (!offer || offer.cupos <= 0 || offer.descuentoPorcentaje <= 0) {
     return '<span id="fundadores" hidden></span>';
   }
 
   const months = offer.meses === 1 ? 'mes' : 'meses';
+  const installments =
+    offer.cuotasSinInteres > 1
+      ? ` La alta se puede pagar en ${offer.cuotasSinInteres} cuotas sin interés.`
+      : '';
   const lines = [
     '<!-- Oferta de fundadores -->',
     '<section class="section" id="fundadores">',
@@ -588,14 +663,14 @@ function generateCatalogFounders(model) {
     '    <div class="founder-offer" data-reveal>',
     '      <p class="eyebrow">Oferta de fundadores</p>',
     `      <h2>Los primeros ${offer.cupos} tienen ${offer.descuentoPorcentaje}% de descuento.</h2>`,
-    `      <p class="lead">En la mensualidad, durante los primeros ${offer.meses} ${months}. Desde el mes ${offer.meses + 1} pagan el precio normal.</p>`,
+    `      <p class="lead">En la mensualidad, durante los primeros ${offer.meses} ${months}. Desde el mes ${offer.meses + 1} pagan el precio normal.${installments}</p>`,
     '',
     '      <div class="table-wrap" role="region" aria-label="Precios de la oferta de fundadores" tabindex="0">',
     '        <table class="price-table founder-table">',
     '          <caption>Precios de la oferta de fundadores</caption>',
     '          <thead>',
     '            <tr>',
-    '              <th scope="col">Paquete</th>',
+    '              <th scope="col">Plan o kit</th>',
     '              <th scope="col">Precio normal</th>',
     `              <th scope="col">Primeros ${offer.meses} ${months}</th>`,
     '            </tr>',
@@ -603,11 +678,16 @@ function generateCatalogFounders(model) {
     '          <tbody>'
   ];
 
-  for (const plan of plans) {
+  const offers = [
+    ...model.plans.map((plan) => ({ nombre: plan.nombre, mensual: plan.mensual, founderPrice: plan.founderPrice })),
+    ...model.kits.map((kit) => ({ nombre: `Kit ${kit.nombre}`, mensual: kit.mensual, founderPrice: kit.founderPrice }))
+  ];
+
+  for (const item of offers) {
     lines.push('            <tr>');
-    lines.push(`              <th scope="row">${esc(plan.nombre)}</th>`);
-    lines.push(`              <td>${formatGs(plan.monthly)}</td>`);
-    lines.push(`              <td class="price">${formatGs(plan.founderPrice)}</td>`);
+    lines.push(`              <th scope="row">${esc(item.nombre)}</th>`);
+    lines.push(`              <td data-label="Precio normal">${formatGs(item.mensual)}</td>`);
+    lines.push(`              <td class="price" data-label="Primeros ${offer.meses} ${months}">${formatGs(item.founderPrice)}</td>`);
     lines.push('            </tr>');
   }
 
@@ -615,78 +695,15 @@ function generateCatalogFounders(model) {
   lines.push('        </table>');
   lines.push('      </div>');
   lines.push('');
+  lines.push(
+    '      <p class="catalog-note">El descuento aplica a planes y kits. No aplica a altas únicas, pauta ni extras.</p>'
+  );
   lines.push('      <div class="catalog-actions">');
   lines.push(
     `        <a class="btn btn--primary" href="${whatsappLink(meta, 'Hola Digital Caos, quiero reservar un cupo fundador.')}" target="_blank" rel="noopener">Reservar mi cupo fundador</a>`
   );
   lines.push('      </div>');
   lines.push('    </div>');
-  lines.push('  </div>');
-  lines.push('</section>');
-  return lines.join('\n');
-}
-
-function competitorCell(value) {
-  if (value === null || value === undefined || value === '') return '<td class="na">—</td>';
-  if (typeof value === 'number') return `<td>${formatGs(value)}</td>`;
-  return `<td>${esc(value)}</td>`;
-}
-
-function generateCatalogComparison(model) {
-  const comparison = model.comparison;
-  if (!comparison) return '<!-- Comparación desactivada en data/precios.json -->';
-
-  const values = {
-    competidor: comparison.competidor,
-    meses: comparison.meses,
-    fecha: comparison.fechaConsulta ?? ''
-  };
-  const title = fill(comparison.titulo, values);
-  const lead = fill(comparison.lead, values);
-  const note = fill(comparison.nota, values);
-
-  const lines = [
-    '<!-- Comparación con el mercado local -->',
-    '<section class="section section--paper" id="comparacion">',
-    '  <div class="wrap">',
-    '    <div class="section-head" data-reveal>',
-    '      <p class="eyebrow">Comparación con el mercado local</p>',
-    `      <h2>${esc(title)}</h2>`,
-    `      <p>${esc(lead)}</p>`,
-    '    </div>',
-    '',
-    '    <div class="catalog-block" data-reveal>',
-    `      <div class="table-wrap" role="region" aria-label="Comparación de costos a ${comparison.meses} meses" tabindex="0">`,
-    '        <table class="price-table market-table">',
-    `          <caption>Comparación de costos a ${comparison.meses} meses con ${esc(comparison.competidor)}</caption>`,
-    '          <thead>',
-    '            <tr>',
-    `              <th scope="col">Caso (costo total en ${comparison.meses} meses)</th>`,
-    `              <th scope="col">${esc(comparison.competidor)}</th>`,
-    '              <th scope="col">Este catálogo</th>',
-    '            </tr>',
-    '          </thead>',
-    '          <tbody>'
-  ];
-
-  for (const row of comparison.rows) {
-    lines.push('            <tr>');
-    lines.push(`              <th scope="row">${esc(row.etiqueta)}</th>`);
-    lines.push(`              ${competitorCell(row.competidor)}`);
-    lines.push(`              <td>${formatGs(row.total)}</td>`);
-    lines.push('            </tr>');
-  }
-
-  lines.push('          </tbody>');
-  lines.push('        </table>');
-  lines.push('      </div>');
-  lines.push('    </div>');
-
-  if (note) {
-    lines.push('');
-    lines.push(`    <p class="catalog-note">${esc(note)}</p>`);
-  }
-
   lines.push('  </div>');
   lines.push('</section>');
   return lines.join('\n');
@@ -700,11 +717,11 @@ function generateCatalogJsonLd(model) {
     url: 'https://digitalcaos.com.py/catalogo',
     itemListElement: model.plans.map((plan) => ({
       '@type': 'Offer',
-      name: `Paquete ${plan.nombre}`,
-      price: String(plan.monthly),
+      name: `Plan ${plan.nombre}`,
+      price: String(plan.mensual),
       priceCurrency: 'PYG',
-      description: plan.schemaDescripcion ?? plan.descripcion,
-      url: 'https://digitalcaos.com.py/catalogo#paquetes'
+      description: plan.schemaDescripcion ?? plan.incluye.join('. '),
+      url: 'https://digitalcaos.com.py/catalogo#planes'
     }))
   };
   const json = JSON.stringify(object, null, 2)
@@ -739,9 +756,8 @@ function replaceRegion(html, name, content) {
 }
 
 function updateIndexJsonLd(html, model) {
-  const prices = model.plans.map((plan) => plan.monthly);
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
+  const min = model.planMin;
+  const max = model.planMax;
   const range = min === max ? `Gs. ${formatNumber(min)}` : `Gs. ${formatNumber(min)}–${formatNumber(max)}`;
   const pattern = /("priceRange"\s*:\s*")[^"]*(")/;
   if (!pattern.test(html)) fail('No encontré "priceRange" en el JSON-LD de index.html.');
@@ -777,18 +793,21 @@ function main() {
   index = replaceRegion(index, 'index-lead', generateIndexLead(model));
   index = replaceRegion(index, 'index-fundadores', generateIndexFounder(model));
   index = replaceRegion(index, 'index-planes', generateIndexPlans(model));
-  index = replaceRegion(index, 'index-faq-activacion', generateIndexFaqActivation(model));
+  index = replaceRegion(index, 'index-kits', generateIndexKits(model));
+  index = replaceRegion(index, 'index-faq-alta', generateIndexFaqAlta(model));
   index = replaceRegion(index, 'index-faq-plazos', generateIndexFaqPlazos(model));
   index = updateIndexJsonLd(index, model);
 
   let catalog = catalogSource;
+  catalog = replaceRegion(catalog, 'catalogo-jsonld', generateCatalogJsonLd(model));
   catalog = replaceRegion(catalog, 'catalogo-lead', generateCatalogLead(model));
   catalog = replaceRegion(catalog, 'catalogo-intro', generateCatalogIntro(model));
-  catalog = replaceRegion(catalog, 'catalogo-servicios', generateCatalogServices(model));
-  catalog = replaceRegion(catalog, 'catalogo-paquetes', generateCatalogPackages(model));
+  catalog = replaceRegion(catalog, 'catalogo-planes', generateCatalogPlans(model));
+  catalog = replaceRegion(catalog, 'catalogo-altas', generateCatalogAltas(model));
+  catalog = replaceRegion(catalog, 'catalogo-kits', generateCatalogKits(model));
+  catalog = replaceRegion(catalog, 'catalogo-extras', generateCatalogExtras(model));
+  catalog = replaceRegion(catalog, 'catalogo-crecimiento', generateCatalogGrowth(model));
   catalog = replaceRegion(catalog, 'catalogo-fundadores', generateCatalogFounders(model));
-  catalog = replaceRegion(catalog, 'catalogo-comparacion', generateCatalogComparison(model));
-  catalog = replaceRegion(catalog, 'catalogo-jsonld', generateCatalogJsonLd(model));
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(model.meta.actualizado ?? '')) {
     fail('"meta.actualizado" tiene que tener el formato AAAA-MM-DD.');
@@ -804,13 +823,21 @@ function main() {
   console.log('Precios · Digital Caos');
   console.log(`Base: data/precios.json (${model.meta.actualizado})`);
   console.log('');
+  console.log('Planes');
   for (const plan of model.plans) {
     console.log(
-      `${plan.nombre.padEnd(6)} ${formatGs(plan.monthly).padEnd(12)}/mes  ·  ${formatGs(plan.monthlySeparateDisplay).padEnd(12)} por separado  ·  ${Math.round(plan.monthlySavingsPct)}% ahorro`
+      `  ${plan.nombre.padEnd(20)} ${formatGs(plan.mensual).padEnd(12)}/mes  ·  fundadores ${formatGs(plan.founderPrice)}`
     );
   }
   console.log('');
-  console.log(`Ahorro mensual: ${model.monthlySpan.between} · Activación: ${model.activationSpan.between}`);
+  console.log('Kits');
+  for (const kit of model.kits) {
+    console.log(
+      `  ${kit.nombre.padEnd(20)} ${formatGs(kit.alta).padEnd(12)} + ${formatGs(kit.mensual).padEnd(12)}/mes  ·  suelto ${formatGs(kit.separado)}`
+    );
+  }
+  console.log('');
+  console.log(`Alta inicial desde ${formatGs(model.altaDesde)} · ${model.altas.length} altas · ${model.extras.length} extras · ${model.growth.length} productos de crecimiento`);
   console.log(
     changed.some(Boolean)
       ? `Actualizado: ${changed.map((value, index) => (value ? ['index.html', 'catalogo.html', 'sitemap.xml'][index] : null)).filter(Boolean).join(', ')}`

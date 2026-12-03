@@ -1,502 +1,431 @@
 {
-  "_ayuda": "Base de precios de Digital Caos. Los importes van en guaraníes, sin puntos. Los planes se calculan solos a partir de los servicios y sus descuentos. Editá este archivo y el build regenera la web.",
+  "_ayuda": "Base única de precios de Digital Caos. Los importes van en guaraníes, sin puntos. Editá este archivo y corré node scripts/build-precios.mjs: la home, el catálogo y el sitemap se regeneran solos.",
   "meta": {
     "empresa": "Digital Caos",
     "whatsapp": "595987870785",
     "moneda": "PYG",
     "redondeo": 1000,
     "actualizado": "2026-12-02",
-    "minimoMensual": 3,
-    "minimoPaquete": 6,
+    "minimoPlan": 3,
+    "minimoKit": 6,
     "avisoCancelacionDias": 30,
     "fundadores": {
       "cupos": 5,
-      "descuentoPorcentaje": 30,
-      "meses": 3
+      "descuentoPorcentaje": 15,
+      "meses": 6,
+      "cuotasSinInteres": 3
     }
   },
-  "secciones": [
+  "planes": [
     {
-      "id": "web",
-      "nombre": "Web",
-      "descripcion": "La base para que te encuentren, entiendan y te escriban.",
-      "icono": "web",
-      "aria": "Precios de servicios web"
+      "id": "arranque",
+      "nombre": "Arranque",
+      "para": "Para dejar de perder consultas y estar bien en Google.",
+      "ideal": "Ideal si vendés entre Gs. 10 y 15 millones al mes.",
+      "mensual": 149000,
+      "destacado": false,
+      "insignia": null,
+      "orden": 10,
+      "incluye": [
+        "Hosting, dominio .com.py, SSL y correo para tu web.",
+        "WhatsApp con respuestas de horarios, ubicación y preguntas frecuentes.",
+        "Ficha de Google con horarios, fotos y servicios al día.",
+        "2 cambios de contenido por mes.",
+        "Informe simple y soporte de lunes a viernes."
+      ],
+      "schemaDescripcion": "Hosting, dominio, SSL y correo; respuestas automáticas de WhatsApp; ficha de Google actualizada; 2 cambios mensuales; informe simple y soporte estándar."
     },
     {
-      "id": "whatsapp",
-      "nombre": "Bot de WhatsApp",
-      "descripcion": "Respuestas automáticas, agenda y datos ordenados, con salida a una persona real.",
-      "icono": "whatsapp",
-      "aria": "Precios de bots de WhatsApp"
+      "id": "mostrador-lleno",
+      "nombre": "Mostrador lleno",
+      "para": "Para que el WhatsApp trabaje mientras atendés.",
+      "ideal": "Ideal si vendés entre Gs. 16 y 25 millones al mes.",
+      "mensual": 249000,
+      "destacado": true,
+      "insignia": "Más elegido",
+      "orden": 20,
+      "incluye": [
+        "Todo lo de Arranque.",
+        "Bot con menú, catálogo y toma de pedidos o turnos.",
+        "Agenda online con recordatorios por WhatsApp.",
+        "4 cambios de contenido + 1 mejora por mes.",
+        "Informe con métricas y recomendaciones.",
+        "Soporte prioritario: respuesta en menos de 8 h hábiles."
+      ],
+      "schemaDescripcion": "Todo lo de Arranque, más bot con menú, catálogo y turnos; agenda con recordatorios; 4 cambios y 1 mejora mensual; informe con métricas y soporte prioritario."
     },
     {
-      "id": "google",
-      "nombre": "Google",
-      "descripcion": "Para que te encuentren en el mapa y confíen antes de llamarte.",
-      "icono": "google",
-      "aria": "Precios de servicios de Google"
+      "id": "a-todo-motor",
+      "nombre": "A todo motor",
+      "para": "Para vender, agendar y medir sin depender de vos.",
+      "ideal": "Ideal si vendés entre Gs. 26 y 39 millones al mes.",
+      "mensual": 399000,
+      "destacado": false,
+      "insignia": null,
+      "orden": 30,
+      "incluye": [
+        "Todo lo de Mostrador lleno.",
+        "Web de hasta 6 páginas con SEO local.",
+        "Campaña mensual en Meta o Google (pauta aparte).",
+        "1 llamada de estrategia al mes.",
+        "Informe con ventas, consultas y recomendaciones.",
+        "Soporte prioritario."
+      ],
+      "schemaDescripcion": "Todo lo de Mostrador lleno, más web de hasta 6 páginas con SEO local, campaña mensual gestionada, llamada de estrategia e informe con ventas y consultas."
     },
     {
-      "id": "informes",
-      "nombre": "Informes y estrategia",
-      "descripcion": "Para saber qué funciona y qué conviene hacer después.",
-      "icono": "informes",
-      "aria": "Precios de informes y estrategia"
-    },
-    {
-      "id": "soporte",
-      "nombre": "Soporte",
-      "descripcion": "Personas reales del otro lado, con tiempos de respuesta claros.",
-      "icono": "soporte",
-      "aria": "Precios de soporte"
-    },
-    {
-      "id": "extras",
-      "nombre": "Campañas y extras",
-      "descripcion": "Lo que se suma cuando querés ir un paso más allá.",
-      "icono": "extras",
-      "aria": "Precios de campañas y extras"
+      "id": "piloto-automatico",
+      "nombre": "Piloto automático",
+      "para": "Para delegar todo lo digital y crecer con estrategia.",
+      "ideal": "Ideal si vendés Gs. 40 millones o más al mes.",
+      "mensual": 599000,
+      "destacado": false,
+      "insignia": null,
+      "orden": 40,
+      "incluye": [
+        "Todo lo de A todo motor.",
+        "Bot con CRM: clientes, etiquetas, pagos y notificaciones.",
+        "8 piezas de contenido para redes por mes.",
+        "2 llamadas de estrategia + revisión trimestral.",
+        "Informe ejecutivo y soporte premium (< 4 h).",
+        "Campaña gestionada (pauta aparte)."
+      ],
+      "schemaDescripcion": "Todo lo de A todo motor, más bot con CRM, pagos y notificaciones; 8 piezas de contenido mensual; 2 llamadas y revisión trimestral; informe ejecutivo y soporte premium."
     }
   ],
-  "servicios": [
+  "altas": [
     {
-      "id": "web-1",
-      "seccion": "web",
-      "nombre": "Web de 1 página",
-      "incluye": "Hasta 5 secciones, diseño adaptado al celular",
-      "unico": 450000,
-      "mensual": null,
-      "unidad": null,
+      "id": "que-te-encuentren",
+      "nombre": "Que te encuentren",
+      "descripcion": "Ficha de Google completa: fotos, horarios, servicios, ubicación y primeras reseñas. Para que te encuentren y confíen antes de escribirte.",
+      "precio": 390000,
+      "esInicial": true,
       "orden": 10
     },
     {
-      "id": "hosting",
-      "seccion": "web",
-      "nombre": "Hosting y mantenimiento",
-      "incluye": "Dominio .com.py, hosting, SSL, 1 correo y copias de seguridad",
-      "unico": null,
-      "mensual": 69000,
-      "unidad": null,
+      "id": "whatsapp-en-orden",
+      "nombre": "WhatsApp en orden",
+      "descripcion": "Respuestas rápidas, catálogo, horarios, ubicación y derivación a una persona. Dejás de perder consultas mientras atendés.",
+      "precio": 490000,
+      "esInicial": true,
       "orden": 20
     },
     {
-      "id": "cambios-2",
-      "seccion": "web",
-      "nombre": "Cambios de contenido",
-      "incluye": "2 cambios al mes",
-      "unico": null,
-      "mensual": 50000,
-      "unidad": null,
+      "id": "web-que-trabaja",
+      "nombre": "Web que trabaja",
+      "descripcion": "Web de hasta 5 secciones con WhatsApp, mapa, horarios, precios y SEO local. Rápida, clara y lista para recibir consultas.",
+      "precio": 890000,
+      "esInicial": true,
       "orden": 30
     },
     {
-      "id": "cambios-4",
-      "seccion": "web",
-      "nombre": "Cambios de contenido ampliado",
-      "incluye": "4 cambios y 1 mejora al mes",
-      "unico": null,
-      "mensual": 110000,
-      "unidad": null,
+      "id": "catalogo-que-vende",
+      "nombre": "Catálogo que vende",
+      "descripcion": "Catálogo visual con fotos, precios y botón de pedido por WhatsApp. Ideal para almacenes, tiendas y distribuidoras.",
+      "precio": 890000,
+      "esInicial": true,
       "orden": 40
     },
     {
-      "id": "pagina-adicional",
-      "seccion": "web",
-      "nombre": "Página adicional",
-      "incluye": "Cada página extra de la web",
-      "unico": 120000,
-      "mensual": null,
-      "unidad": null,
+      "id": "agenda-sin-llamadas",
+      "nombre": "Agenda sin llamadas",
+      "descripcion": "Turnos online con confirmación y recordatorio por WhatsApp. Para consultorios, barberías y servicios.",
+      "precio": 590000,
+      "esInicial": true,
       "orden": 50
     },
     {
-      "id": "seo-local",
-      "seccion": "web",
-      "nombre": "SEO local",
-      "incluye": "Configuración para aparecer en búsquedas de tu zona",
-      "unico": 250000,
-      "mensual": null,
-      "unidad": null,
+      "id": "presupuestos-al-toque",
+      "nombre": "Presupuestos al toque",
+      "descripcion": "Formulario de presupuesto que llega ordenado a tu WhatsApp, con los datos del cliente y del trabajo. Para talleres y oficios.",
+      "precio": 490000,
+      "esInicial": true,
       "orden": 60
     },
     {
-      "id": "agenda",
-      "seccion": "web",
-      "nombre": "Agenda de reservas online",
-      "incluye": "Calendario para que el cliente reserve desde la web",
-      "unico": 99000,
-      "mensual": 50000,
-      "unidad": null,
+      "id": "menu-sin-reimprimir",
+      "nombre": "Menú sin reimprimir",
+      "descripcion": "Menú digital con QR, fotos, precios y actualización incluida. Para restaurantes, cafeterías y rotiserías.",
+      "precio": 390000,
+      "esInicial": true,
       "orden": 70
     },
     {
-      "id": "bot-basico",
-      "seccion": "whatsapp",
-      "nombre": "Bot básico",
-      "incluye": "Horarios, ubicación y preguntas frecuentes",
-      "unico": 200000,
-      "mensual": 99000,
-      "unidad": null,
-      "orden": 10
+      "id": "marca-con-caracter",
+      "nombre": "Marca con carácter",
+      "descripcion": "Logo, colores, tipografía y aplicaciones básicas. Para negocios que todavía no tienen una identidad clara.",
+      "precio": 690000,
+      "esInicial": false,
+      "orden": 80
     },
     {
-      "id": "bot-menu",
-      "seccion": "whatsapp",
-      "nombre": "Bot con menú",
-      "incluye": "Menú o catálogo, captura de datos y agenda",
-      "unico": 400000,
-      "mensual": 199000,
-      "unidad": null,
-      "orden": 20
+      "id": "fotos-que-venden",
+      "nombre": "Fotos que venden",
+      "descripcion": "Sesión de fotos de producto, local y equipo. Imágenes listas para web, Google y redes.",
+      "precio": 390000,
+      "esInicial": false,
+      "orden": 90
     },
     {
-      "id": "bot-crm",
-      "seccion": "whatsapp",
-      "nombre": "Bot con CRM",
-      "incluye": "Todo lo anterior más CRM, pagos y notificaciones",
-      "unico": 800000,
+      "id": "una-pagina-mas",
+      "nombre": "Una página más",
+      "descripcion": "Página extra para tu web: servicios, historia, preguntas o promociones.",
+      "precio": 250000,
+      "esInicial": false,
+      "orden": 100
+    },
+    {
+      "id": "primer-dia",
+      "nombre": "Primer día",
+      "descripcion": "Ficha de Google + WhatsApp en orden. La base para que te encuentren y te respondan desde el primer día, con precio de combo.",
+      "precio": 590000,
+      "esInicial": true,
+      "incluyeAltas": [
+        "que-te-encuentren",
+        "whatsapp-en-orden"
+      ],
+      "orden": 110
+    }
+  ],
+  "kits": [
+    {
+      "id": "despensa-abierta",
+      "nombre": "Despensa abierta",
+      "para": "Almacenes, minimarkets y despensas de barrio.",
+      "alta": 1290000,
+      "mensual": 329000,
+      "destacado": true,
+      "insignia": "Más pedido",
+      "orden": 10,
+      "incluyeAltas": [
+        "catalogo-que-vende",
+        "whatsapp-en-orden",
+        "que-te-encuentren"
+      ],
+      "incluye": [
+        "Catálogo con fotos, precios y botón de pedido por WhatsApp.",
+        "WhatsApp con respuestas y pedidos ordenados.",
+        "Ficha de Google con horarios y ubicación.",
+        "4 cambios de contenido por mes.",
+        "Informe mensual y soporte prioritario."
+      ]
+    },
+    {
+      "id": "taller-en-marcha",
+      "nombre": "Taller en marcha",
+      "para": "Talleres mecánicos, gomerías y chapisterías.",
+      "alta": 1690000,
+      "mensual": 449000,
+      "destacado": false,
+      "insignia": null,
+      "orden": 20,
+      "incluyeAltas": [
+        "web-que-trabaja",
+        "presupuestos-al-toque",
+        "que-te-encuentren",
+        "fotos-que-venden"
+      ],
+      "incluye": [
+        "Web con servicios, trabajos y botón de presupuesto.",
+        "Presupuestos que llegan ordenados a tu WhatsApp.",
+        "Ficha de Google con fotos del taller.",
+        "Sesión de fotos para productos y trabajos.",
+        "4 cambios por mes, informe y soporte prioritario."
+      ]
+    },
+    {
+      "id": "silla-llena",
+      "nombre": "Silla llena",
+      "para": "Barberías, peluquerías y centros de estética.",
+      "alta": 1090000,
+      "mensual": 349000,
+      "destacado": false,
+      "insignia": null,
+      "orden": 30,
+      "incluyeAltas": [
+        "agenda-sin-llamadas",
+        "que-te-encuentren",
+        "fotos-que-venden"
+      ],
+      "incluye": [
+        "Página de reservas con tus servicios y precios.",
+        "Agenda online con recordatorios por WhatsApp.",
+        "Ficha de Google con fotos y reseñas.",
+        "Sesión de fotos del local y del equipo.",
+        "4 cambios por mes, informe y soporte."
+      ]
+    },
+    {
+      "id": "mesa-servida",
+      "nombre": "Mesa servida",
+      "para": "Restaurantes, cafeterías y rotiserías.",
+      "alta": 890000,
       "mensual": 399000,
-      "unidad": null,
-      "orden": 30
+      "destacado": false,
+      "insignia": null,
+      "orden": 40,
+      "incluyeAltas": [
+        "menu-sin-reimprimir",
+        "que-te-encuentren",
+        "fotos-que-venden"
+      ],
+      "incluye": [
+        "Menú digital con QR, fotos y precios.",
+        "Ficha de Google con horarios, fotos y reseñas.",
+        "Sesión de fotos de platos y ambiente.",
+        "4 cambios por mes para actualizar el menú.",
+        "Informe y soporte prioritario."
+      ]
     },
     {
-      "id": "numero-adicional",
-      "seccion": "whatsapp",
-      "nombre": "Número adicional con bot",
-      "incluye": "Segundo número de WhatsApp",
-      "unico": null,
-      "mensual": 80000,
-      "unidad": null,
-      "orden": 40
-    },
+      "id": "agenda-llena",
+      "nombre": "Agenda llena",
+      "para": "Consultorios, estudios y profesionales independientes.",
+      "alta": 1290000,
+      "mensual": 349000,
+      "destacado": false,
+      "insignia": null,
+      "orden": 50,
+      "incluyeAltas": [
+        "web-que-trabaja",
+        "agenda-sin-llamadas",
+        "que-te-encuentren"
+      ],
+      "incluye": [
+        "Web profesional con tus servicios y credenciales.",
+        "Agenda online con recordatorios por WhatsApp.",
+        "Ficha de Google con horarios y reseñas.",
+        "4 cambios por mes, informe y soporte.",
+        "Ideal para consultorios, estudios y profesionales."
+      ]
+    }
+  ],
+  "extras": [
     {
-      "id": "ficha-google",
-      "seccion": "google",
-      "nombre": "Ficha de Google",
-      "incluye": "Creación y optimización de la ficha",
-      "unico": 99000,
-      "mensual": null,
-      "unidad": null,
+      "id": "web-al-dia",
+      "nombre": "Web al día",
+      "descripcion": "Hosting, dominio, SSL, correo y hasta 2 cambios menores para una web que ya tenés con nosotros.",
+      "precio": 129000,
+      "tipo": "mensual",
       "orden": 10
     },
     {
-      "id": "gestion-google",
-      "seccion": "google",
-      "nombre": "Gestión de la ficha",
-      "incluye": "Publicaciones y respuesta a reseñas",
-      "unico": null,
-      "mensual": 59000,
-      "unidad": null,
+      "id": "catalogo-extra",
+      "nombre": "Catálogo extra",
+      "descripcion": "Actualización de precios, fotos y productos de tu catálogo.",
+      "precio": 99000,
+      "tipo": "mensual",
       "orden": 20
     },
     {
-      "id": "informe-simple",
-      "seccion": "informes",
-      "nombre": "Informe simple",
-      "incluye": "Resumen mensual de visitas y consultas",
-      "unico": null,
-      "mensual": 40000,
-      "unidad": null,
-      "orden": 10
-    },
-    {
-      "id": "informe-metricas",
-      "seccion": "informes",
-      "nombre": "Informe con métricas",
-      "incluye": "Métricas y recomendaciones de mejora",
-      "unico": null,
-      "mensual": 90000,
-      "unidad": null,
-      "orden": 20
-    },
-    {
-      "id": "llamada-estrategia",
-      "seccion": "informes",
-      "nombre": "Llamada de estrategia",
-      "incluye": "1 llamada al mes de hasta 1 hora",
-      "unico": null,
-      "mensual": 120000,
-      "unidad": null,
+      "id": "turnos-extra",
+      "nombre": "Turnos extra",
+      "descripcion": "Agenda y recordatorios para un segundo profesional o sucursal.",
+      "precio": 79000,
+      "tipo": "mensual",
       "orden": 30
     },
     {
-      "id": "revision-trimestral",
-      "seccion": "informes",
-      "nombre": "Revisión trimestral",
-      "incluye": "Revisión de resultados y plan del trimestre",
-      "unico": 250000,
-      "mensual": null,
-      "unidad": "por revisión",
+      "id": "segundo-whatsapp",
+      "nombre": "Segundo WhatsApp",
+      "descripcion": "Otro número atendido por el mismo bot, con respuestas y derivación.",
+      "precio": 99000,
+      "tipo": "mensual",
       "orden": 40
-    },
-    {
-      "id": "soporte-estandar",
-      "seccion": "soporte",
-      "nombre": "Soporte estándar",
-      "incluye": "Lunes a viernes, respuesta en menos de 1 día hábil",
-      "unico": null,
-      "mensual": null,
-      "mensualTexto": "Incluido con cualquier servicio mensual",
-      "unidad": null,
-      "orden": 10
     },
     {
       "id": "soporte-prioritario",
-      "seccion": "soporte",
       "nombre": "Soporte prioritario",
-      "incluye": "Respuesta en menos de 8 h hábiles",
-      "unico": null,
-      "mensual": 60000,
-      "unidad": null,
-      "orden": 20
+      "descripcion": "Respuesta en menos de 4 horas hábiles y canal directo.",
+      "precio": 59000,
+      "tipo": "mensual",
+      "orden": 50
     },
     {
-      "id": "soporte-premium",
-      "seccion": "soporte",
-      "nombre": "Soporte premium",
-      "incluye": "Respuesta en menos de 4 h hábiles",
-      "unico": null,
-      "mensual": 120000,
-      "unidad": null,
-      "orden": 30
+      "id": "campana-lista",
+      "nombre": "Campaña lista",
+      "descripcion": "Campaña en Meta o Google gestionada: texto, imágenes, segmentación y seguimiento. La pauta se paga aparte.",
+      "precio": 590000,
+      "tipo": "mensual",
+      "orden": 60
     },
     {
-      "id": "campana",
-      "seccion": "extras",
-      "nombre": "Gestión de campaña",
-      "incluye": "Una campaña en Meta o Google; la pauta la paga el cliente a la plataforma",
-      "unico": null,
-      "mensual": 250000,
-      "unidad": null,
+      "id": "contenido-del-mes",
+      "nombre": "Contenido del mes",
+      "descripcion": "8 piezas para redes: placas, fotos y textos listos para publicar.",
+      "precio": 390000,
+      "tipo": "mensual",
+      "orden": 70
+    },
+    {
+      "id": "hora-suelta",
+      "nombre": "Hora suelta",
+      "descripcion": "Para cambios o tareas fuera de lo contratado.",
+      "precio": 120000,
+      "tipo": "hora",
+      "orden": 80
+    }
+  ],
+  "crecimiento": [
+    {
+      "id": "seo-de-barrio",
+      "nombre": "SEO de barrio",
+      "descripcion": "Para salir primero cuando buscan lo que hacés en tu zona.",
+      "alta": 890000,
+      "mensual": 590000,
+      "desde": false,
+      "incluye": [
+        "Palabras clave locales, contenido y enlaces.",
+        "Optimización de la ficha de Google y la web.",
+        "Seguimiento mensual de posiciones y consultas."
+      ],
+      "nota": null,
       "orden": 10
     },
     {
-      "id": "tienda",
-      "seccion": "extras",
-      "nombre": "Tienda online",
-      "incluye": "Carrito, pedidos y pagos en línea",
-      "unico": 300000,
-      "mensual": 100000,
-      "unidad": null,
+      "id": "tienda-24-7",
+      "nombre": "Tienda 24/7",
+      "descripcion": "Tienda online con carrito, pagos, envíos y stock. Vendé mientras dormís.",
+      "alta": 2490000,
+      "mensual": 240000,
+      "desde": false,
+      "incluye": [
+        "Carrito, pagos online, envíos y stock.",
+        "Catálogo con fotos y variantes.",
+        "Capacitación para cargar productos."
+      ],
+      "nota": null,
       "orden": 20
     },
     {
-      "id": "logo",
-      "seccion": "extras",
-      "nombre": "Logo e identidad básica",
-      "incluye": "Logo, colores y tipografía",
-      "unico": 350000,
-      "mensual": null,
-      "unidad": null,
+      "id": "whatsapp-con-cerebro",
+      "nombre": "WhatsApp con cerebro",
+      "descripcion": "Bot con IA y CRM: entiende preguntas, califica clientes, agenda y hace seguimiento.",
+      "alta": 2500000,
+      "mensual": 490000,
+      "desde": false,
+      "incluye": [
+        "Bot con IA que entiende preguntas libres.",
+        "CRM con etiquetas, historial y seguimiento.",
+        "Agenda, pagos y notificaciones."
+      ],
+      "nota": null,
       "orden": 30
     },
     {
-      "id": "hora-adicional",
-      "seccion": "extras",
-      "nombre": "Hora de trabajo adicional",
-      "incluye": "Cambios o tareas fuera de lo contratado",
-      "unico": 100000,
+      "id": "sistema-a-medida",
+      "nombre": "Sistema a medida",
+      "descripcion": "Para negocios que necesitan algo que no existe en el mercado: pedidos, stock, socios o reservas complejas.",
+      "alta": 3500000,
       "mensual": null,
-      "unidad": "por hora",
+      "desde": true,
+      "incluye": [
+        "Análisis, diseño y desarrollo a medida.",
+        "Pedidos, stock, socios o reservas complejas.",
+        "Capacitación y documentación."
+      ],
+      "nota": "Mantenimiento y cambios se cotizan por hora o con un plan aparte.",
       "orden": 40
     }
-  ],
-  "planes": [
-    {
-      "id": "plus",
-      "nombre": "Plus",
-      "descripcion": "Para estar en internet y no perder consultas.",
-      "destacado": false,
-      "insignia": null,
-      "heredaDe": null,
-      "orden": 10,
-      "mensual": {
-        "modo": "fijo",
-        "descuentoPorcentaje": null,
-        "precioFijo": 100000,
-        "items": [
-          { "servicio": "hosting", "cantidad": 1 },
-          { "servicio": "cambios-2", "cantidad": 1 },
-          { "servicio": "bot-basico", "cantidad": 1 },
-          { "servicio": "gestion-google", "cantidad": 1 },
-          { "servicio": "informe-simple", "cantidad": 1 }
-        ]
-      },
-      "activacion": {
-        "modo": "fijo",
-        "precioFijo": 350000,
-        "descuentoPorcentaje": null,
-        "items": [
-          { "servicio": "web-1", "cantidad": 1 },
-          { "servicio": "bot-basico", "cantidad": 1 },
-          { "servicio": "ficha-google", "cantidad": 1 }
-        ]
-      },
-      "caracteristicas": [
-        "Web de 1 página (hasta 5 secciones)",
-        "Hosting, dominio .com.py, SSL, 1 correo y copias",
-        "Bot de WhatsApp básico: horarios, ubicación y FAQ",
-        "Ficha de Google optimizada y gestionada",
-        "2 cambios de contenido al mes",
-        "Informe mensual simple",
-        "Soporte L–V, respuesta < 1 día hábil"
-      ],
-      "nota": null,
-      "schemaDescripcion": "Web de 1 página, hosting y mantenimiento, bot de WhatsApp básico, ficha de Google, 2 cambios al mes, informe simple y soporte estándar."
-    },
-    {
-      "id": "pro",
-      "nombre": "Pro",
-      "descripcion": "Para recibir consultas y reservas todas las semanas.",
-      "destacado": true,
-      "insignia": "Más elegido",
-      "heredaDe": "plus",
-      "orden": 20,
-      "mensual": {
-        "modo": "fijo",
-        "descuentoPorcentaje": null,
-        "precioFijo": 200000,
-        "items": [
-          { "servicio": "hosting", "cantidad": 1 },
-          { "servicio": "cambios-4", "cantidad": 1 },
-          { "servicio": "bot-menu", "cantidad": 1 },
-          { "servicio": "gestion-google", "cantidad": 1 },
-          { "servicio": "informe-metricas", "cantidad": 1 },
-          { "servicio": "llamada-estrategia", "cantidad": 1 },
-          { "servicio": "soporte-prioritario", "cantidad": 1 }
-        ]
-      },
-      "activacion": {
-        "modo": "fijo",
-        "precioFijo": 450000,
-        "descuentoPorcentaje": null,
-        "items": [
-          { "servicio": "web-1", "cantidad": 1 },
-          { "servicio": "pagina-adicional", "cantidad": 5 },
-          { "servicio": "bot-menu", "cantidad": 1 },
-          { "servicio": "ficha-google", "cantidad": 1 },
-          { "servicio": "seo-local", "cantidad": 1 }
-        ]
-      },
-      "caracteristicas": [
-        "Web de hasta 6 páginas con SEO local",
-        "Bot con menú, catálogo, captura de datos y agenda",
-        "4 cambios al mes + 1 mejora",
-        "1 llamada de estrategia al mes",
-        "Informe con métricas y recomendaciones",
-        "Soporte prioritario: respuesta < 8 h hábiles"
-      ],
-      "nota": null,
-      "schemaDescripcion": "Web de hasta 6 páginas con SEO local, bot con menú y agenda, 4 cambios y 1 mejora al mes, 1 llamada de estrategia, informe con métricas y soporte prioritario."
-    },
-    {
-      "id": "max",
-      "nombre": "Max",
-      "descripcion": "Para delegar todo lo digital y crecer con estrategia.",
-      "destacado": false,
-      "insignia": null,
-      "heredaDe": "pro",
-      "orden": 30,
-      "mensual": {
-        "modo": "fijo",
-        "descuentoPorcentaje": null,
-        "precioFijo": 300000,
-        "items": [
-          { "servicio": "hosting", "cantidad": 1 },
-          { "servicio": "hora-adicional", "cantidad": 3, "soloUnico": true },
-          { "servicio": "bot-crm", "cantidad": 1 },
-          { "servicio": "gestion-google", "cantidad": 1 },
-          { "servicio": "informe-metricas", "cantidad": 1 },
-          { "servicio": "llamada-estrategia", "cantidad": 2 },
-          { "servicio": "soporte-premium", "cantidad": 1 },
-          { "servicio": "campana", "cantidad": 1 },
-          { "servicio": "revision-trimestral", "cantidad": 1, "factor": 0.3333333333, "soloUnico": true }
-        ]
-      },
-      "activacion": {
-        "modo": "fijo",
-        "precioFijo": 650000,
-        "descuentoPorcentaje": null,
-        "items": [
-          { "servicio": "web-1", "cantidad": 1 },
-          { "servicio": "pagina-adicional", "cantidad": 5 },
-          { "servicio": "bot-crm", "cantidad": 1 },
-          { "servicio": "ficha-google", "cantidad": 1 },
-          { "servicio": "seo-local", "cantidad": 1 }
-        ]
-      },
-      "caracteristicas": [
-        "Web de hasta 6 páginas con SEO local",
-        "Bot con CRM, pagos y notificaciones",
-        "Hasta 3 horas de cambios al mes",
-        "2 llamadas al mes + revisión trimestral",
-        "1 campaña gestionada al mes (pauta aparte)",
-        "Informe con métricas y reporte ejecutivo",
-        "Soporte premium: respuesta < 4 h hábiles"
-      ],
-      "nota": "Web a medida o sistema propio: se cotiza aparte.",
-      "schemaDescripcion": "Web de hasta 6 páginas con SEO local, bot con CRM, pagos y notificaciones, hasta 3 horas de cambios, 2 llamadas y revisión trimestral, 1 campaña gestionada, informe ejecutivo y soporte premium."
-    }
-  ],
-  "tablaPaquetes": [
-    { "etiqueta": "Web", "valores": { "plus": "1 página, hasta 5 secciones", "pro": "Hasta 6 páginas con SEO local", "max": "Hasta 6 páginas con SEO local" } },
-    { "etiqueta": "Hosting y mantenimiento", "valores": { "plus": "Incluido", "pro": "Incluido", "max": "Incluido" } },
-    { "etiqueta": "Bot de WhatsApp", "valores": { "plus": "Básico", "pro": "Con menú, catálogo y agenda", "max": "Con CRM, pagos y notificaciones" } },
-    { "etiqueta": "Ficha de Google", "valores": { "plus": "Optimizada y gestionada", "pro": "Optimizada y gestionada", "max": "Optimizada y gestionada" } },
-    { "etiqueta": "Cambios al mes", "valores": { "plus": "2", "pro": "4 y 1 mejora", "max": "Hasta 3 horas" } },
-    { "etiqueta": "Informe", "valores": { "plus": "Simple", "pro": "Con métricas y recomendaciones", "max": "Con métricas y reporte ejecutivo" } },
-    { "etiqueta": "Estrategia", "valores": { "plus": "—", "pro": "1 llamada al mes", "max": "2 llamadas al mes y revisión trimestral" } },
-    { "etiqueta": "Campañas", "valores": { "plus": "—", "pro": "—", "max": "1 campaña gestionada (pauta aparte)" } },
-    { "etiqueta": "Soporte", "valores": { "plus": "Menos de 1 día hábil", "pro": "Menos de 8 h hábiles", "max": "Menos de 4 h hábiles" } }
-  ],
-  "notaPaquetes": "En Max, una web a medida o un sistema propio se cotiza aparte. La pauta de las campañas la paga el cliente directamente a la plataforma.",
-  "comparacion": {
-    "competidor": "Web Paraguay",
-    "meses": 6,
-    "fechaConsulta": "30/11/2026",
-    "titulo": "Más servicios por menos, en {meses} meses.",
-    "lead": "Comprados por separado, estos servicios salen más baratos que {competidor} en los primeros {meses} meses, y suman el bot de WhatsApp, que ellos no ofrecen.",
-    "nota": "Precios de {competidor} consultados el {fecha}, IVA incluido. Sus planes incluyen cambios menores y optimización inicial; los míos cobran los cambios aparte, por eso la segunda fila muestra la comparación equivalente.",
-    "filas": [
-      {
-        "etiqueta": "Web básica con hosting, SSL y mantenimiento",
-        "items": [
-          { "servicio": "web-1", "cantidad": 1 },
-          { "servicio": "hosting", "cantidad": 6 }
-        ],
-        "competidor": 1473000
-      },
-      {
-        "etiqueta": "Lo anterior más 2 cambios al mes",
-        "items": [
-          { "servicio": "web-1", "cantidad": 1 },
-          { "servicio": "hosting", "cantidad": 6 },
-          { "servicio": "cambios-2", "cantidad": 6 }
-        ],
-        "competidor": "Incluye pequeñas actualizaciones"
-      },
-      {
-        "etiqueta": "Web que genera consultas, con Google Maps y reservas",
-        "items": [
-          { "servicio": "web-1", "cantidad": 1 },
-          { "servicio": "hosting", "cantidad": 6 },
-          { "servicio": "seo-local", "cantidad": 1 },
-          { "servicio": "agenda", "cantidad": 1 },
-          { "servicio": "agenda", "cantidad": 6, "soloMensual": true },
-          { "servicio": "ficha-google", "cantidad": 1 },
-          { "servicio": "gestion-google", "cantidad": 6 }
-        ],
-        "competidor": 2921000
-      },
-      {
-        "etiqueta": "Bot básico de WhatsApp",
-        "items": [
-          { "servicio": "bot-basico", "cantidad": 1 },
-          { "servicio": "bot-basico", "cantidad": 6, "soloMensual": true }
-        ],
-        "competidor": "No ofrece"
-      }
-    ]
-  }
+  ]
 }

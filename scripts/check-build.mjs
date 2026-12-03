@@ -1,5 +1,9 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildModel, formatGs, formatNumber } from './build-precios.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const raw = JSON.parse(fs.readFileSync(new URL('../data/precios.json', import.meta.url), 'utf8'));
 const model = buildModel(raw);
@@ -43,38 +47,129 @@ check(
   (index.match(/<article class="plan/g) || []).length === model.plans.length,
   `index: se esperaban ${model.plans.length} planes`
 );
+check(
+  (catalog.match(/<article class="plan/g) || []).length === model.plans.length,
+  `catalogo: se esperaban ${model.plans.length} planes`
+);
+check(
+  (index.match(/<article class="kit/g) || []).length === model.kits.length,
+  `index: se esperaban ${model.kits.length} kits`
+);
+check(
+  (catalog.match(/<article class="kit/g) || []).length === model.kits.length,
+  `catalogo: se esperaban ${model.kits.length} kits`
+);
 
 for (const plan of model.plans) {
-  check(index.includes(`<span class="currency">Gs.</span> ${formatNumber(plan.monthly)}`), `index: falta el precio de ${plan.nombre}`);
-  check(index.includes(`Activación única: ${formatGs(plan.activation)}`), `index: falta la activación de ${plan.nombre}`);
-  check(index.includes(`Por separado: ${formatGs(plan.monthlySeparateDisplay)}/mes`), `index: falta el "por separado" de ${plan.nombre}`);
-  check(catalog.includes(formatGs(plan.monthly)), `catalogo: falta el mensual de ${plan.nombre}`);
-  check(catalog.includes(formatGs(plan.activation)), `catalogo: falta la activación de ${plan.nombre}`);
-  check(catalog.includes(formatGs(plan.monthlySeparateDisplay)), `catalogo: falta el "por separado" de ${plan.nombre}`);
-  check(catalog.includes(formatGs(plan.activationSeparateDisplay)), `catalogo: falta la activación separada de ${plan.nombre}`);
+  check(index.includes(`<h3 class="plan-name">${plan.nombre}</h3>`), `index: falta el plan ${plan.nombre}`);
+  check(
+    index.includes(`<span class="currency">Gs.</span> ${formatNumber(plan.mensual)}`),
+    `index: falta el precio de ${plan.nombre}`
+  );
+  check(index.includes(plan.ideal), `index: falta el ideal de ${plan.nombre}`);
+  check(catalog.includes(`<h3 class="plan-name">${plan.nombre}</h3>`), `catalogo: falta el plan ${plan.nombre}`);
+  check(
+    catalog.includes(`<span class="currency">Gs.</span> ${formatNumber(plan.mensual)}`),
+    `catalogo: falta el precio de ${plan.nombre}`
+  );
+  check(catalog.includes(formatGs(plan.mensual)), `catalogo: falta el mensual de ${plan.nombre}`);
   if (plan.founderPrice !== null) {
     check(catalog.includes(formatGs(plan.founderPrice)), `catalogo: falta el precio fundador de ${plan.nombre}`);
   }
 }
 
-check(catalog.includes(`${model.monthlySpan.between} por mes`), 'catalogo: falta el rango de ahorro mensual');
-check(catalog.includes(`${model.activationSpan.between} en la activación`), 'catalogo: falta el rango de ahorro de activación');
-
-if (model.comparison) {
-  check(catalog.includes(`en ${model.comparison.meses} meses`), 'catalogo: falta la comparación con los meses de la base');
-  for (const row of model.comparison.rows) {
-    check(catalog.includes(formatGs(row.total)), `catalogo: falta el total de la fila "${row.etiqueta}"`);
+for (const alta of model.altas) {
+  check(catalog.includes(`<th scope="row">${alta.nombre}</th>`), `catalogo: falta el alta ${alta.nombre}`);
+  check(catalog.includes(formatGs(alta.precio)), `catalogo: falta el precio de ${alta.nombre}`);
+  if (alta.separado !== null) {
+    check(catalog.includes(formatGs(alta.separado)), `catalogo: falta el suelto de ${alta.nombre}`);
+    check(catalog.includes(formatGs(alta.ahorro)), `catalogo: falta el ahorro de ${alta.nombre}`);
   }
 }
 
-const serviceSections = model.sections.filter((section) =>
-  model.services.some((service) => service.seccion === section.id)
-);
-const expectedBlocks = serviceSections.length + 1 + (model.comparison ? 1 : 0);
-check(
-  (catalog.match(/class="catalog-block"/g) || []).length === expectedBlocks,
-  `catalogo: se esperaban ${expectedBlocks} bloques`
-);
+for (const kit of model.kits) {
+  check(index.includes(`<h3 class="kit-name">${kit.nombre}</h3>`), `index: falta el kit ${kit.nombre}`);
+  check(catalog.includes(`<h3 class="kit-name">${kit.nombre}</h3>`), `catalogo: falta el kit ${kit.nombre}`);
+  check(
+    catalog.includes(`<span class="currency">Gs.</span> ${formatNumber(kit.alta)}`),
+    `catalogo: falta el alta de ${kit.nombre}`
+  );
+  check(catalog.includes(formatGs(kit.mensual)), `catalogo: falta el mensual de ${kit.nombre}`);
+  check(catalog.includes(formatGs(kit.separado)), `catalogo: falta el suelto de ${kit.nombre}`);
+  check(catalog.includes(formatGs(kit.ahorro)), `catalogo: falta el ahorro de ${kit.nombre}`);
+  if (kit.founderPrice !== null) {
+    check(catalog.includes(formatGs(kit.founderPrice)), `catalogo: falta el precio fundador de ${kit.nombre}`);
+  }
+}
+
+for (const extra of model.extras) {
+  check(catalog.includes(`<th scope="row">${extra.nombre}</th>`), `catalogo: falta el extra ${extra.nombre}`);
+  check(catalog.includes(formatGs(extra.precio)), `catalogo: falta el precio de ${extra.nombre}`);
+}
+
+for (const item of model.growth) {
+  check(catalog.includes(`<th scope="row">${item.nombre}</th>`), `catalogo: falta el producto ${item.nombre}`);
+  check(catalog.includes(formatGs(item.alta)), `catalogo: falta el alta de ${item.nombre}`);
+  if (item.mensual !== null) {
+    check(catalog.includes(formatGs(item.mensual)), `catalogo: falta el mensual de ${item.nombre}`);
+  }
+}
+
+if (model.meta.fundadores.cupos > 0 && model.meta.fundadores.descuentoPorcentaje > 0) {
+  check(
+    index.includes(`${model.meta.fundadores.descuentoPorcentaje}% de descuento`),
+    'index: falta el descuento de fundadores'
+  );
+  check(
+    catalog.includes(`${model.meta.fundadores.descuentoPorcentaje}% de descuento`),
+    'catalogo: falta el descuento de fundadores'
+  );
+  if (model.meta.fundadores.cuotasSinInteres > 1) {
+    check(
+      index.includes(`${model.meta.fundadores.cuotasSinInteres} cuotas sin interés`),
+      'index: faltan las cuotas sin interés'
+    );
+    check(
+      catalog.includes(`${model.meta.fundadores.cuotasSinInteres} cuotas sin interés`),
+      'catalogo: faltan las cuotas sin interés'
+    );
+  }
+}
+
+for (const old of ['Presencia', 'Crecimiento', 'Plus', 'Pro', 'Max']) {
+  check(!new RegExp(`Plan ${old}\\b`).test(index), `index: quedó el plan viejo ${old}`);
+  check(!new RegExp(`Plan ${old}\\b`).test(catalog), `catalogo: quedó el plan viejo ${old}`);
+}
+
+// Los enlaces internos y las anclas del catálogo también son parte del contrato
+// con los clientes: si se renombra una sección, ninguna página debe quedar rota.
+const htmlFiles = fs.readdirSync(ROOT).filter((file) => file.endsWith('.html'));
+const idCache = new Map();
+function idsOf(file) {
+  if (!idCache.has(file)) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    idCache.set(file, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])));
+  }
+  return idCache.get(file);
+}
+
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  for (const match of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+    const href = match[1];
+    if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(href) || href === '#') continue;
+    const [rawPath, hash = ''] = href.split('#');
+    const targetPath = rawPath.startsWith('/') ? rawPath.slice(1) : rawPath;
+    const target = targetPath ? path.normalize(targetPath) : file;
+    if (!fs.existsSync(path.join(ROOT, target))) {
+      check(false, `${file}: el enlace ${href} apunta a un archivo que no existe`);
+      continue;
+    }
+    if (hash && target.endsWith('.html') && !idsOf(target).has(hash)) {
+      check(false, `${file}: el enlace ${href} apunta a un ancla que no existe`);
+    }
+  }
+}
 
 const catalogLd = JSON.parse(
   catalog.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
@@ -82,17 +177,17 @@ const catalogLd = JSON.parse(
 check(catalogLd.itemListElement.length === model.plans.length, 'catalogo: el JSON-LD no tiene todos los planes');
 for (let index = 0; index < model.plans.length; index++) {
   const offer = catalogLd.itemListElement[index];
-  check(offer.name === `Paquete ${model.plans[index].nombre}`, `catalogo: el JSON-LD no coincide con ${model.plans[index].nombre}`);
-  check(Number(offer.price) === model.plans[index].monthly, `catalogo: el JSON-LD tiene un precio viejo de ${model.plans[index].nombre}`);
+  check(offer.name === `Plan ${model.plans[index].nombre}`, `catalogo: el JSON-LD no coincide con ${model.plans[index].nombre}`);
+  check(Number(offer.price) === model.plans[index].mensual, `catalogo: el JSON-LD tiene un precio viejo de ${model.plans[index].nombre}`);
 }
 
 const indexLd = JSON.parse(
   index.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
 );
-const monthlyValues = model.plans.map((plan) => plan.monthly);
-const min = Math.min(...monthlyValues);
-const max = Math.max(...monthlyValues);
-const expectedRange = min === max ? `Gs. ${formatNumber(min)}` : `Gs. ${formatNumber(min)}–${formatNumber(max)}`;
+const expectedRange =
+  model.planMin === model.planMax
+    ? `Gs. ${formatNumber(model.planMin)}`
+    : `Gs. ${formatNumber(model.planMin)}–${formatNumber(model.planMax)}`;
 check(indexLd.priceRange === expectedRange, `index: priceRange "${indexLd.priceRange}" no coincide con "${expectedRange}"`);
 
 console.log(errors ? `${errors} errores` : '✓ HTML, JSON-LD y base de precios consistentes');

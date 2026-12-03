@@ -25,54 +25,66 @@ node scripts/check-build.mjs
 
 ### Qué se calcula solo
 
-- **Mensualidad de cada plan**: si el modo es `fijo`, usa `precioFijo`; si es `descuento`, suma los servicios de `mensual.items`, aplica `descuentoPorcentaje` y redondea a `meta.redondeo` (hoy 1.000).
-- **Activación**: igual, pero con `activacion.items`.
-- **Precio por separado**: suma los servicios sin descuento. De ahí salen los porcentajes de ahorro, aunque el precio final sea fijo.
-- **Fundadores**: aplica `meta.fundadores.descuentoPorcentaje` a la mensualidad de cada plan.
-- **Comparación con la competencia**: suma los items de cada fila y muestra el total a `comparacion.meses`.
-- **JSON-LD, sitemap y textos**: el rango de precios, las ofertas estructuradas, la fecha de `lastmod` y las frases con números se regeneran desde la misma base.
+- **Precio de fundadores**: aplica `meta.fundadores.descuentoPorcentaje` a la mensualidad de cada plan y kit, y redondea a `meta.redondeo` (hoy 1.000).
+- **Alta inicial**: toma la alta más barata marcada con `esInicial: true` y la usa en los planes.
+- **Ahorro de combos**: suma las altas incluidas en `incluyeAltas` y calcula el ahorro contra el precio del combo, tanto en altas como en kits.
+- **Precio por separado de los kits**: suma las altas que incluye el kit para mostrar la comparación "suelto".
+- **Rango de precios**: toma el mínimo y el máximo de los planes para el JSON-LD de la home.
+- **JSON-LD, sitemap y textos**: las ofertas estructuradas del catálogo, la fecha de `lastmod` y las frases con números se regeneran desde la misma base.
 
 ### Cómo cambiar un precio
 
 1. Editá `data/precios.json` (desde GitHub, con el lápiz, o en tu editor).
-2. Cambiá el número. Por ejemplo, `hosting.mensual` de `69000` a `79000`.
-3. Hacé commit. El workflow **Actualizar precios** corre solo, regenera `index.html`, `catalogo.html` y `sitemap.xml`, y los commitea. GitHub Pages publica el resultado.
-4. Si trabajás local, corré `node scripts/build-precios.mjs` antes de subir.
+2. Cambiá el número. Por ejemplo, `planes[0].mensual` de `149000` a `159000`.
+3. Actualizá `meta.actualizado` con la fecha del cambio.
+4. Hacé commit. El workflow **Actualizar precios** corre solo, regenera `index.html`, `catalogo.html` y `sitemap.xml`, y los commitea. GitHub Pages publica el resultado.
+5. Si trabajás local, corré `node scripts/build-precios.mjs` antes de subir.
 
-Los importes van en guaraníes, sin puntos ni símbolos. `null` significa "no se vende así". `mensualTexto` reemplaza el precio por un texto, por ejemplo "Incluido con cualquier servicio mensual".
+Los importes van en guaraníes, sin puntos ni símbolos. `null` significa "no se vende así" (por ejemplo, un producto de crecimiento sin mensualidad).
 
-Los tres planes están en modo `fijo`: el precio comercial es el que ponés en `precioFijo`. El porcentaje de ahorro se calcula solo comparando con la suma de servicios. Si preferís que el precio del plan siga automáticamente a los servicios, cambiá `modo` a `descuento` y poné el porcentaje en `descuentoPorcentaje`.
+La base tiene cinco grupos comerciales:
+
+- `planes`: mensualidades con alta aparte.
+- `altas`: trabajos que se pagan una sola vez.
+- `kits`: alta + mensualidad armadas para un rubro.
+- `extras`: adicionales mensuales o por hora.
+- `crecimiento`: productos de mayor ticket, con alta y mensualidad opcional.
+
+Cada plan, alta, kit, extra y producto de crecimiento tiene un `id` único y un `orden` que define cómo aparece en la web.
 
 ### Campos que manda la base
 
 | Campo | Para qué |
 |---|---|
 | `meta.redondeo` | Redondeo de los precios calculados (hoy 1.000). |
-| `meta.minimoMensual` / `meta.minimoPaquete` | Plazos que aparecen en los textos. |
+| `meta.minimoPlan` / `meta.minimoKit` | Plazos mínimos que aparecen en los textos. |
 | `meta.avisoCancelacionDias` | Días de aviso para cancelar. |
-| `meta.fundadores` | Cupos, porcentaje y meses de la oferta. |
-| `servicios` | Precios sueltos, únicos y mensuales. |
-| `planes[].mensual` / `planes[].activacion` | Items, modo (`descuento` o `fijo`) y porcentaje. |
-| `tablaPaquetes` | Filas de la comparación de planes. |
-| `comparacion` | Competidor, meses, filas y nota. |
+| `meta.fundadores` | Cupos, porcentaje, meses y cuotas sin interés de la oferta. |
+| `planes` | Nombre, propuesta, ideal de ventas, mensualidad, incluye y destacado. |
+| `altas` | Trabajos únicos: precio, descripción, `esInicial` y combos. |
+| `kits` | Rubro, alta, mensualidad, altas incluidas y features. |
+| `extras` | Nombre, descripción, precio y `tipo` (`mensual` o `hora`). |
+| `crecimiento` | Alta, mensualidad opcional, `desde`, incluye y nota. |
 
-### Si agregás un servicio o un plan
+### Si agregás un plan, un alta o un kit
 
-- **Servicio nuevo**: agregalo a `servicios` con un `id` único y su `seccion`. Aparece solo en la tabla de esa sección.
-- **Plan nuevo**: agregalo a `planes`, ponele `orden`, `mensual`, `activacion` y `caracteristicas`. La home, la tabla de paquetes, los fundadores y el JSON-LD se generan solos.
-- **Sección nueva**: agregala a `secciones` con `nombre`, `descripcion`, `icono` y `aria`. Los iconos disponibles son `web`, `whatsapp`, `google`, `informes`, `soporte` y `extras`; si no coincide, usa uno genérico.
+- **Plan nuevo**: agregalo a `planes` con `id`, `nombre`, `para`, `ideal`, `mensual`, `incluye`, `orden` y `destacado`. Aparece en la home, el catálogo y el JSON-LD.
+- **Alta nueva**: agregala a `altas` con `id`, `nombre`, `descripcion`, `precio`, `esInicial` y `orden`. Si es un combo, sumá `incluyeAltas` con los IDs que incluye y el build calcula el ahorro.
+- **Kit nuevo**: agregalo a `kits` con `id`, `nombre`, `para`, `alta`, `mensual`, `incluyeAltas`, `incluye`, `orden` y `destacado`. El build calcula el precio suelto y el ahorro.
+- **Extra nuevo**: agregalo a `extras` con `id`, `nombre`, `descripcion`, `precio`, `tipo` y `orden`.
+- **Producto de crecimiento**: agregalo a `crecimiento` con `id`, `nombre`, `descripcion`, `alta`, `mensual` (o `null`), `desde`, `incluye`, `nota` y `orden`.
 
-El build falla con un mensaje claro si falta un precio, si un item apunta a un servicio inexistente o si un porcentaje está fuera de rango. Así no se publica una web con cuentas rotas.
+El build falla con un mensaje claro si falta un precio, si un combo apunta a un alta inexistente o si un importe quedó en cero. Así no se publica una web con cuentas rotas.
 
 ## Estructura
 
 | Archivo | Qué es |
 |---|---|
 | `index.html` | Home: propuesta, problema, servicios, proceso, planes, demo, FAQ y contacto |
-| `catalogo.html` | Catálogo completo: servicios sueltos, paquetes, fundadores y comparación |
-| `data/precios.json` | Base única de precios, descuentos, planes y comparación |
+| `catalogo.html` | Catálogo completo: planes, altas únicas, kits por rubro, extras, crecimiento y fundadores |
+| `data/precios.json` | Base única de precios, planes, altas, kits, extras y productos de crecimiento |
 | `scripts/build-precios.mjs` | Lee la base, calcula y regenera el HTML estático |
-| `scripts/check-build.mjs` | Verifica que el HTML generado coincida con la base |
+| `scripts/check-build.mjs` | Verifica que el HTML generado coincida con la base y que no haya enlaces internos rotos |
 | `.github/workflows/precios.yml` | Regenera y commitea la web cuando cambia la base |
 | `diagnostico.html` | Formulario que arma un mensaje y abre WhatsApp (sin backend) |
 | `privacidad.html` | Política de privacidad (revisar con abogado antes de publicar) |

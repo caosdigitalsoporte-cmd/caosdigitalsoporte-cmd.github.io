@@ -942,8 +942,10 @@ button {
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
+  max-width: 1040px;
+  margin-inline: auto;
   align-items: stretch;
 }
 
@@ -962,7 +964,6 @@ button {
   background: var(--ink);
   color: var(--cream);
   box-shadow: var(--shadow);
-  transform: translateY(-10px);
 }
 
 .plan-badge {
@@ -1097,6 +1098,18 @@ button {
   color: var(--muted-light);
 }
 
+.plan-ideal {
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.plan--featured .plan-ideal {
+  color: var(--cream);
+}
+
 .plans-note {
   margin-top: 1.5rem;
   color: var(--muted);
@@ -1107,6 +1120,116 @@ button {
 .plans-note a {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* Kits por rubro */
+
+.kits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.kit {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+}
+
+.kit--featured {
+  border-color: var(--coral);
+  box-shadow: 0 18px 40px -30px rgba(255, 90, 60, 0.55);
+}
+
+.kit-badge {
+  align-self: flex-start;
+  padding: 0.26rem 0.6rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.kit-rubro {
+  margin-top: 0.7rem;
+  color: var(--coral-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kit-name {
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kit-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22rem;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.kit-price .currency {
+  font-size: 0.52em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.kit-price .period {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.kit-monthly {
+  margin-top: 0.3rem;
+  color: var(--coral-text);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.kit-founder {
+  margin-top: 0.2rem;
+  color: var(--teal);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.kit-compare {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.kit-features {
+  margin: 1rem 0 1.5rem;
+  font-size: 0.82rem;
+}
+
+.kit .btn {
+  margin-top: auto;
+  width: 100%;
 }
 
 /* --------------------------------------------------------------------------
@@ -1345,6 +1468,32 @@ button {
   color: var(--ink);
 }
 
+.cell-desc {
+  margin: 0 0 0.35rem;
+}
+
+.cell-list {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.cell-list li {
+  margin-top: 0.15rem;
+}
+
+.growth-table {
+  min-width: 820px;
+}
+
+.growth-table th:nth-child(2),
+.growth-table td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+}
+
 /* Paquetes */
 
 .package-table {
@@ -1451,6 +1600,10 @@ button {
 
 .founder-offer .catalog-actions {
   margin-top: 1.4rem;
+}
+
+.founder-offer .catalog-note {
+  color: var(--muted-light);
 }
 
 /* Comparación con el mercado local */
@@ -2452,6 +2605,10 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .kits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .plan {
     padding: 1.7rem;
   }
@@ -2545,16 +2702,6 @@ button {
     width: min(100%, 420px);
   }
 
-  .plans {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 520px;
-    margin-inline: auto;
-  }
-
-  .plan--featured {
-    transform: none;
-  }
-
   .demo-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
@@ -2599,6 +2746,17 @@ button {
 @media (max-width: 760px) {
   .section {
     padding: 4rem 0;
+  }
+
+  .plans,
+  .kits {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .plan--featured {
+    transform: none;
   }
 
   .problem-grid,
@@ -2815,6 +2973,17 @@ button {
   }
 
   .services-table tbody td:nth-child(2)::before {
+    display: block;
+    margin-bottom: 0.04rem;
+  }
+
+  .growth-table tbody td:nth-child(2) {
+    display: block;
+    padding-top: 0.14rem;
+    text-align: left;
+  }
+
+  .growth-table tbody td:nth-child(2)::before {
     display: block;
     margin-bottom: 0.04rem;
   }
