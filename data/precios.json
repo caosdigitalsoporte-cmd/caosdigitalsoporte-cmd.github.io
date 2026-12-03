@@ -36,8 +36,8 @@
       "schemaDescripcion": "Hosting, dominio, SSL y correo; respuestas automáticas de WhatsApp; ficha de Google actualizada; 2 cambios mensuales; informe simple y soporte estándar."
     },
     {
-      "id": "mostrador-lleno",
-      "nombre": "Mostrador lleno",
+      "id": "crucero",
+      "nombre": "Crucero",
       "para": "Para que el WhatsApp trabaje mientras atendés.",
       "ideal": "Ideal si vendés entre Gs. 16 y 25 millones al mes.",
       "mensual": 249000,
@@ -64,14 +64,14 @@
       "insignia": null,
       "orden": 30,
       "incluye": [
-        "Todo lo de Mostrador lleno.",
+        "Todo lo de Crucero.",
         "Web de hasta 6 páginas con SEO local.",
         "Campaña mensual en Meta o Google (pauta aparte).",
         "1 llamada de estrategia al mes.",
         "Informe con ventas, consultas y recomendaciones.",
         "Soporte prioritario."
       ],
-      "schemaDescripcion": "Todo lo de Mostrador lleno, más web de hasta 6 páginas con SEO local, campaña mensual gestionada, llamada de estrategia e informe con ventas y consultas."
+      "schemaDescripcion": "Todo lo de Crucero, más web de hasta 6 páginas con SEO local, campaña mensual gestionada, llamada de estrategia e informe con ventas y consultas."
     },
     {
       "id": "piloto-automatico",
