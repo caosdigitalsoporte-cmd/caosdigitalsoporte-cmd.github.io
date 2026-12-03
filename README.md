@@ -89,6 +89,7 @@ El build falla con un mensaje claro si falta un precio, si un combo apunta a un 
 | `diagnostico.html` | Formulario que arma un mensaje y abre WhatsApp (sin backend) |
 | `privacidad.html` | Política de privacidad (revisar con abogado antes de publicar) |
 | `404.html` | Página de error |
+| `demos/` | Webs de ejemplo terminadas, publicadas en `/demos/` y enlazadas desde la home |
 | `assets/css/styles.css` | Sistema visual completo, responsive y accesible |
 | `assets/js/main.js` | Menú, tabs de la demo, animaciones, formulario y tablas de precios en mobile |
 | `assets/fonts/` | Sora e Inter self-hosted (sin pedidos a Google) |
@@ -192,10 +193,20 @@ cd C:\Agencia
 npx vercel web --prod
 ```
 
+## Demos publicadas
+
+Las dos webs de ejemplo terminadas se publican dentro de este mismo sitio, bajo `/demos/`:
+
+| Ruta | Demo |
+|---|---|
+| `demos/lume-atelier/` | Tienda de ropa slow fashion (Lume Atelier) |
+| `demos/taller-norte/` | Taller mecánico multimarca (Taller Norte) |
+
+Son copias autónomas de `C:\Agencia\web-ejemplo\clientes\`. Para actualizar una demo, reemplazá su carpeta, corré `node scripts/build-precios.mjs` y `node scripts/check-build.mjs`, y pusheá. La home las muestra en la sección **Webs demo** (`#demos`); las capturas de las tarjetas están en `assets/img/demo-lume-atelier.jpg` y `assets/img/demo-taller-norte.jpg`. Si cambia la portada de una demo, regenerá su captura.
+
 ## Releases en GitHub
 
 Regla del proyecto: **todo cambio publicado tiene su release**. No alcanza con hacer push.
-
 1. Commiteá y pusheá los cambios.
 2. Creá el tag con versión semántica (`vMAYOR.MENOR.PARCHE`).
 3. Publicá el release con notas en español.
