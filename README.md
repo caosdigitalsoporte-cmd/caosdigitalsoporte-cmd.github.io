@@ -201,8 +201,9 @@ Las dos webs de ejemplo terminadas se publican dentro de este mismo sitio, bajo 
 |---|---|
 | `demos/lume-atelier/` | Tienda de ropa slow fashion (Lume Atelier) |
 | `demos/taller-norte/` | Taller mecánico multimarca (Taller Norte) |
+| `demos/voltia-electronica/` | Tienda de electrónica (Voltia Electrónica) |
 
-Las demos publicadas viven directamente en `demos/`. Las demos nuevas se preparan en `C:\Agencia\web-ejemplo\clientes\` y se mueven acá al publicarlas. Para actualizar una demo publicada, editá su carpeta en `demos/`, corré `node scripts/build-precios.mjs` y `node scripts/check-build.mjs`, y pusheá. La home las muestra en la sección **Webs demo** (`#demos`); las capturas de las tarjetas están en `assets/img/demo-lume-atelier.jpg` y `assets/img/demo-taller-norte.jpg`. Si cambia la portada de una demo, regenerá su captura. **Voltia Electrónica** está completa en `C:\Agencia\web-ejemplo\clientes\voltia-electronica` y queda pendiente de publicar.
+Las demos publicadas viven directamente en `demos/`. Las demos nuevas se preparan en `C:\Agencia\web-ejemplo\clientes\` y se mueven acá al publicarlas. Para actualizar una demo publicada, editá su carpeta en `demos/`, corré `node scripts/build-precios.mjs` y `node scripts/check-build.mjs`, y pusheá. La home las muestra en la sección **Webs demo** (`#demos`); las capturas de las tarjetas están en `assets/img/demo-lume-atelier.jpg`, `assets/img/demo-taller-norte.jpg` y `assets/img/demo-voltia-electronica.jpg`. Si cambia la portada de una demo, regenerá su captura.
 
 ## Releases en GitHub
 
