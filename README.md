@@ -2,7 +2,7 @@
 
 Sitio estático (HTML + CSS + JavaScript) para `digitalcaos.com.py`. Los precios viven en `data/precios.json`; un build de Node regenera el HTML antes de publicar, así GitHub Pages sigue sirviendo solo archivos estáticos.
 
-**Estado:** construido y probado en desktop y mobile. Número de WhatsApp actualizado, catálogo de precios publicado. Vista previa en GitHub Pages: `https://mchavezvillalba732-svg.github.io/`. Falta conectar el dominio propio.
+**Estado:** construido y probado en desktop y mobile. Número de WhatsApp actualizado, catálogo de precios publicado. Publicado en GitHub Pages: `https://caosdigitalsoporte-cmd.github.io/`. Falta conectar el dominio propio.
 
 ## Ver en local
 
@@ -150,7 +150,7 @@ El HTML se genera desde `data/precios.json`. Antes de subir, corré `node script
 
 ### GitHub Pages (vista previa)
 
-Publicado en `https://mchavezvillalba732-svg.github.io/` desde el repositorio `mchavezvillalba732-svg/mchavezvillalba732-svg.github.io` (rama `main`, raíz del repo). El archivo `.nojekyll` hace que GitHub Pages sirva el sitio tal cual.
+Publicado en `https://caosdigitalsoporte-cmd.github.io/` desde el repositorio `caosdigitalsoporte-cmd/caosdigitalsoporte-cmd.github.io` (rama `main`, raíz del repo). El archivo `.nojekyll` hace que GitHub Pages sirva el sitio tal cual.
 
 Para actualizar la vista previa, desde `C:\Agencia\web`:
 
@@ -224,7 +224,7 @@ gh release create v1.0.1 --title "v1.0.1 — Titulo corto" --notes "Que cambio y
 - **MENOR:** página, sección o función nueva.
 - **PARCHE:** textos, precios, correcciones y ajustes.
 
-Los releases se ven en `https://github.com/mchavezvillalba732-svg/mchavezvillalba732-svg.github.io/releases`.
+Los releases se ven en `https://github.com/caosdigitalsoporte-cmd/caosdigitalsoporte-cmd.github.io/releases`.
 
 ## Después de publicar
 
