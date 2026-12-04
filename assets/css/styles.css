@@ -560,9 +560,13 @@ button {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.hero-copy {
+  max-width: 720px;
 }
 
 .hero h1 {
@@ -620,115 +624,6 @@ button {
   height: 16px;
   color: var(--teal);
   flex: 0 0 auto;
-}
-
-.hero-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-card {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 460px);
-  aspect-ratio: 1;
-  border: 1px solid var(--line);
-  border-radius: 36px;
-  background: var(--paper);
-  box-shadow: var(--shadow);
-}
-
-.hero-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.4;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 72%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 72%);
-}
-
-.hero-mark {
-  position: relative;
-  width: 66%;
-  height: auto;
-}
-
-.chip {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  box-shadow: 0 16px 30px -20px rgba(11, 27, 43, 0.55);
-  animation: float 7s ease-in-out infinite;
-}
-
-.chip svg {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 auto;
-}
-
-.chip--dark {
-  background: var(--ink);
-  color: var(--cream);
-}
-
-.chip--light {
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.chip--1 {
-  top: 10%;
-  right: 5%;
-  animation-delay: -1s;
-}
-
-.chip--2 {
-  left: 4%;
-  bottom: 9%;
-  animation-delay: -3.5s;
-}
-
-.chip--3 {
-  bottom: 9%;
-  right: 6%;
-  animation-delay: -5.5s;
-}
-
-.chip .dot-live {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 0 3px rgba(31, 166, 154, 0.18);
-}
-
-.chip .star {
-  color: var(--coral);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2858,14 +2753,6 @@ button {
     max-width: 620px;
   }
 
-  .hero-visual {
-    order: 2;
-  }
-
-  .hero-card {
-    width: min(100%, 420px);
-  }
-
   .demo-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
@@ -2986,23 +2873,6 @@ button {
 
   .hero-actions .btn {
     width: 100%;
-  }
-
-  .hero-card {
-    border-radius: 28px;
-  }
-
-  .chip {
-    font-size: 0.68rem;
-    padding: 0.45rem 0.65rem;
-  }
-
-  .chip--2 {
-    left: 2%;
-  }
-
-  .chip--3 {
-    right: 2%;
   }
 
   .services-grid {
@@ -3209,10 +3079,6 @@ button {
     transition-duration: 0.01ms !important;
   }
 
-  .chip {
-    animation: none;
-  }
-
   .chat-panel:not([hidden]) .msg {
     animation: none;
     opacity: 1;
@@ -3222,7 +3088,6 @@ button {
 
 @media print {
   .site-header,
-  .hero-visual,
   .chat-tabs,
   .phone,
   .cta-actions,
