@@ -1,0 +1,26 @@
+/* Tipografías locales (subset latin). Bodoni Moda y Jost son SIL Open Font
+   License; se sirven desde el propio sitio para no depender de Google Fonts. */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/bodoni-moda-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/bodoni-moda-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("../fonts/jost-latin.woff2") format("woff2");
+}

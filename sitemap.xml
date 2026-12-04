@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://digitalcaos.com.py/</loc>
+    <loc>https://caosdigitalsoporte-cmd.github.io/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://digitalcaos.com.py/catalogo</loc>
+    <loc>https://caosdigitalsoporte-cmd.github.io/catalogo</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://digitalcaos.com.py/diagnostico</loc>
+    <loc>https://caosdigitalsoporte-cmd.github.io/diagnostico</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://digitalcaos.com.py/privacidad</loc>
+    <loc>https://caosdigitalsoporte-cmd.github.io/privacidad</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

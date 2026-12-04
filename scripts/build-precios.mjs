@@ -4,6 +4,8 @@
  *
  * Fuente única: data/precios.json
  * Salida: index.html, catalogo.html y sitemap.xml (todo estático).
+ * Además sincroniza el dominio público (SITIO) en canonical, Open Graph,
+ * JSON-LD y sitemap de todas las páginas.
  *
  * Uso:
  *   node scripts/build-precios.mjs
@@ -15,6 +17,12 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_PATH = path.join(ROOT, 'data', 'precios.json');
 const DEFAULT_STEP = 1000;
+
+/* Dominio público del sitio. Se usa en canonical, Open Graph, JSON-LD y sitemap.
+   Mientras digitalcaos.com.py no esté registrado y apuntando a GitHub Pages, la
+   web vive en la URL de Pages. Cuando el dominio esté activo, cambiar solo esta
+   línea y correr `node scripts/build-precios.mjs`. */
+const SITIO = 'https://caosdigitalsoporte-cmd.github.io';
 
 const numberFormat = new Intl.NumberFormat('es-PY');
 
@@ -714,14 +722,14 @@ function generateCatalogJsonLd(model) {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     name: 'Catálogo de servicios y precios de Digital Caos',
-    url: 'https://digitalcaos.com.py/catalogo',
+    url: `${SITIO}/catalogo`,
     itemListElement: model.plans.map((plan) => ({
       '@type': 'Offer',
       name: `Plan ${plan.nombre}`,
       price: String(plan.mensual),
       priceCurrency: 'PYG',
       description: plan.schemaDescripcion ?? plan.incluye.join('. '),
-      url: 'https://digitalcaos.com.py/catalogo#planes'
+      url: `${SITIO}/catalogo#planes`
     }))
   };
   const json = JSON.stringify(object, null, 2)
@@ -781,12 +789,29 @@ function detectEol(content) {
   return content.includes('\r\n') ? '\r\n' : '\n';
 }
 
+/* Host absoluto que ya usa el archivo: la canonical en el HTML, el primer <loc>
+   en el sitemap. Sirve para migrar de dominio sin tocar cada página a mano. */
+function siteBase(content) {
+  const canonical = content.match(/<link rel="canonical" href="(https:\/\/[^/"]+)/);
+  if (canonical) return canonical[1];
+  const loc = content.match(/<loc>(https:\/\/[^/]+)/);
+  return loc ? loc[1] : null;
+}
+
+function syncSitio(content) {
+  const base = siteBase(content);
+  if (!base || base === SITIO) return content;
+  return content.split(base).join(SITIO);
+}
+
 function main() {
   const raw = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
   const model = buildModel(raw);
 
   const indexSource = readFile('index.html');
   const catalogSource = readFile('catalogo.html');
+  const diagnosticoSource = readFile('diagnostico.html');
+  const privacidadSource = readFile('privacidad.html');
   const sitemapSource = readFile('sitemap.xml');
 
   let index = indexSource;
@@ -814,11 +839,17 @@ function main() {
   }
   const sitemap = sitemapSource.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${model.meta.actualizado}</lastmod>`);
 
-  const changed = [
-    writeFile('index.html', index, detectEol(indexSource)),
-    writeFile('catalogo.html', catalog, detectEol(catalogSource)),
-    writeFile('sitemap.xml', sitemap, detectEol(sitemapSource))
+  const outputs = [
+    ['index.html', syncSitio(index), detectEol(indexSource)],
+    ['catalogo.html', syncSitio(catalog), detectEol(catalogSource)],
+    ['diagnostico.html', syncSitio(diagnosticoSource), detectEol(diagnosticoSource)],
+    ['privacidad.html', syncSitio(privacidadSource), detectEol(privacidadSource)],
+    ['sitemap.xml', syncSitio(sitemap), detectEol(sitemapSource)]
   ];
+
+  const changed = outputs
+    .filter(([file, content, eol]) => writeFile(file, content, eol))
+    .map(([file]) => file);
 
   console.log('Precios · Digital Caos');
   console.log(`Base: data/precios.json (${model.meta.actualizado})`);
@@ -838,14 +869,10 @@ function main() {
   }
   console.log('');
   console.log(`Alta inicial desde ${formatGs(model.altaDesde)} · ${model.altas.length} altas · ${model.extras.length} extras · ${model.growth.length} productos de crecimiento`);
-  console.log(
-    changed.some(Boolean)
-      ? `Actualizado: ${changed.map((value, index) => (value ? ['index.html', 'catalogo.html', 'sitemap.xml'][index] : null)).filter(Boolean).join(', ')}`
-      : 'Sin cambios: la web ya estaba al día.'
-  );
+  console.log(changed.length ? `Actualizado: ${changed.join(', ')}` : 'Sin cambios: la web ya estaba al día.');
 }
 
-export { buildModel, formatGs, formatNumber, roundTo };
+export { buildModel, formatGs, formatNumber, roundTo, SITIO };
 
 const entry = process.argv[1] ? path.resolve(process.argv[1]) : '';
 if (entry && path.resolve(fileURLToPath(import.meta.url)) === entry) {

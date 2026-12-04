@@ -126,7 +126,7 @@ Después abrí la home en un celular real y probá los botones de WhatsApp, los 
 ### 2. Email y dominio
 
 - `hola@digitalcaos.com.py` se usa en el sitio, en el JSON-LD y en la política. Creá el correo antes de publicar.
-- `digitalcaos.com.py` aparece en `canonical`, Open Graph, `sitemap.xml`, `robots.txt` y JSON-LD. Si el dominio final es otro, reemplazalo en todos los archivos.
+- El dominio público se define una sola vez: la constante `SITIO` al inicio de `scripts/build-precios.mjs`. El build la aplica a `canonical`, Open Graph, JSON-LD y `sitemap.xml` de todas las páginas. Mientras `digitalcaos.com.py` no esté registrado, apunta a la URL de GitHub Pages. Cuando el dominio esté activo, cambiá esa línea y corré el build.
 - El teléfono ya está en el JSON-LD de la home como `"telephone": "+595987870785"`. Si cambia, actualizalo también ahí.
 
 ### 3. Legal
@@ -162,7 +162,7 @@ git commit -m "Actualizar sitio"
 git push
 ```
 
-GitHub Pages reconstruye solo en uno o dos minutos. Si el cambio toca `data/precios.json`, el workflow **Actualizar precios** regenera el HTML y lo commitea antes de que Pages publique. La canonical y el sitemap siguen apuntando a `digitalcaos.com.py`; la URL de Pages es solo para revisar.
+GitHub Pages reconstruye solo en uno o dos minutos. Si el cambio toca `data/precios.json`, el workflow **Actualizar precios** regenera el HTML y lo commitea antes de que Pages publique. La canonical y el sitemap salen de `SITIO`, así que siempre coinciden con la URL publicada.
 
 ### Opción rápida: Netlify Drop
 
@@ -231,12 +231,22 @@ Los releases se ven en `https://github.com/caosdigitalsoporte-cmd/caosdigitalsop
 
 - [ ] Probar la home, el menú mobile y el formulario en un celular real.
 - [ ] Probar todos los links de WhatsApp con mensajes precargados.
-- [ ] Verificar que `https://digitalcaos.com.py` cargue con candado.
+- [ ] Verificar que la URL de `SITIO` cargue con candado (hoy GitHub Pages; después, el dominio propio).
 - [ ] Probar una URL inexistente y confirmar que aparezca `404.html`.
 - [ ] Dar de alta el sitio en Google Search Console y enviar `sitemap.xml`.
 - [ ] Crear/optimizar el Google Business Profile con la misma dirección y horario.
 - [ ] Pasar Lighthouse en mobile (accesibilidad y SEO).
 - [ ] Revisar que el correo `hola@` reciba mensajes.
+
+## Seguridad del sitio
+
+- **Superficie de ataque:** el sitio es 100 % estático en GitHub Pages. No hay backend, base de datos, login, pagos ni cookies, y el formulario no envía datos a ningún servidor: arma el mensaje y abre WhatsApp. No hay datos de visitantes guardados en el sitio.
+- **La llave es la cuenta de GitHub:** quien entre al repo puede publicar JavaScript y afectar a los visitantes. La cuenta debe tener 2FA o passkey, y conviene revisar sesiones y apps OAuth cada tanto.
+- **Rama `main` protegida** contra force push y borrado. El bot de precios puede seguir pusheando normal.
+- **Dominio:** `SITIO` define la URL pública. Un dominio libre a nombre de la marca puede ser registrado por un tercero y usado para phishing: registrarlo es prioridad.
+- **Cabeceras:** GitHub Pages ignora `_headers` y `.htaccess`. Para CSP, `X-Frame-Options` y `Referrer-Policy` reales hace falta Cloudflare delante o mover el sitio a Netlify/Cloudflare Pages.
+- **Copias:** el remoto `respaldo` publica otra copia en `mchavezvillalba732-svg.github.io`. Conviene una sola cuenta publicada o poner la copia en privado.
+- **Sin secretos:** el repo solo tiene precios públicos. Las claves (Gemini, paneles, sesiones de WhatsApp) viven fuera de `web/` y no se versionan.
 
 ## Notas técnicas
 
@@ -246,6 +256,7 @@ Los releases se ven en `https://github.com/caosdigitalsoporte-cmd/caosdigitalsop
 - **Formulario:** valida los campos con HTML/JS, arma el texto y abre `wa.me`. No guarda datos en el sitio.
 - **Accesibilidad:** skip link, foco visible, contraste, `prefers-reduced-motion`, navegación por teclado en tabs y menú.
 - **Cabeceras:** `_headers` lo aplican Netlify y Cloudflare Pages; `.htaccess` cubre Apache/cPanel. En nginx, configurá las cabeceras y las URLs limpias desde el servidor.
+- **Tipografías de las demos:** se sirven desde `demos/*/assets/fonts/` con su `fonts.css`. No quedan llamadas a Google Fonts.
 - **OG image:** `assets/img/og-image.png` (1200×630). Si cambiás el número o la propuesta, podés regenerarla.
 
 ## Paleta y tipografía

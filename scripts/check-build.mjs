@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildModel, formatGs, formatNumber } from './build-precios.mjs';
+import { buildModel, formatGs, formatNumber, SITIO } from './build-precios.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -169,6 +169,23 @@ for (const file of htmlFiles) {
       check(false, `${file}: el enlace ${href} apunta a un ancla que no existe`);
     }
   }
+}
+
+// El dominio público es uno solo: canonical, Open Graph y sitemap tienen que
+// coincidir con SITIO, o Google indexa una URL y los enlaces muestran otra.
+for (const file of ['index.html', 'catalogo.html', 'diagnostico.html', 'privacidad.html']) {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+  check(canonical !== null, `${file}: falta la canonical`);
+  if (canonical) check(canonical[1].startsWith(`${SITIO}/`), `${file}: la canonical apunta a ${canonical[1]}`);
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/);
+  check(ogUrl !== null, `${file}: falta og:url`);
+  if (ogUrl) check(ogUrl[1].startsWith(`${SITIO}/`), `${file}: og:url apunta a ${ogUrl[1]}`);
+}
+
+const sitemapXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+for (const match of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  check(match[1].startsWith(`${SITIO}/`), `sitemap: ${match[1]} no apunta a ${SITIO}`);
 }
 
 const catalogLd = JSON.parse(

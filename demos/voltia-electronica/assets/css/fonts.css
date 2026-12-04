@@ -1,0 +1,18 @@
+/* Tipografías locales (subset latin). Inter e Inter Tight son SIL Open Font
+   License; se sirven desde el propio sitio para no depender de Google Fonts. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../fonts/inter-tight-latin.woff2") format("woff2");
+}
