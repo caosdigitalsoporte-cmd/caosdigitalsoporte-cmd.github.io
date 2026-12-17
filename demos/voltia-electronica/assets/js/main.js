@@ -8,13 +8,8 @@
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const money = new Intl.NumberFormat('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  const formatPrice = (value) => money.format(Number(value) || 0);
+  const priceNumber = new Intl.NumberFormat('es-PY', { maximumFractionDigits: 0 });
+  const formatPrice = (value) => 'Gs. ' + priceNumber.format(Math.round(Number(value) || 0));
   const normalize = (text) => String(text || '')
     .toLowerCase()
     .normalize('NFD')
@@ -27,10 +22,10 @@
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-  const CART_KEY = 'voltia_cart_v1';
+  const CART_KEY = 'voltia_cart_v2';
   const COOKIE_KEY = 'voltia_cookie_consent_v1';
-  const FREE_SHIPPING = 49;
-  const SHIPPING_COST = 4.95;
+  const FREE_SHIPPING = 330000;
+  const SHIPPING_COST = 33000;
 
   /* Sinónimos para que la búsqueda entienda lo que la gente escribe. */
   const SEARCH_SYNONYMS = {
@@ -117,8 +112,8 @@
       specs: [['Modelo', 'Elite Series 2'], ['Autonomía', '40 h'], ['Paletas', '4 traseras'], ['Sticks', 'Ajustables'], ['Incluye', 'Estuche y cable USB-C']],
     },
     'mx-keys-s': {
-      desc: 'Teclado inalámbrico de perfil bajo con retroiluminación inteligente y conexión a tres equipos. Layout español, teclas cómodas y batería para meses. El escritorio gana en todo.',
-      specs: [['Tipo', 'Inalámbrico'], ['Equipos', 'Hasta 3'], ['Retroiluminación', 'Sí'], ['Layout', 'Español'], ['Carga', 'USB-C']],
+      desc: 'Teclado inalámbrico de perfil bajo con retroiluminación inteligente y conexión a tres equipos. Layout latinoamericano, teclas cómodas y batería para meses. El escritorio gana en todo.',
+      specs: [['Tipo', 'Inalámbrico'], ['Equipos', 'Hasta 3'], ['Retroiluminación', 'Sí'], ['Layout', 'Latinoamericano'], ['Carga', 'USB-C']],
     },
     'lg-ultrafine-27': {
       desc: 'Monitor 4K de 27 pulgadas con USB-C de 96 W para cargar el portátil con un solo cable. Panel IPS, HDR10 y una base que regula altura e inclinación. Ideal para trabajar.',

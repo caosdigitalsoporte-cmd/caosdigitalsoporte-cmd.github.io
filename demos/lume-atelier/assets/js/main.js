@@ -7,7 +7,7 @@
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
-  const money = (n) => `${Number(n).toLocaleString("es-ES", { maximumFractionDigits: 0 })} €`;
+  const money = (n) => `Gs. ${new Intl.NumberFormat("es-PY", { maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0))}`;
   const root = document.documentElement;
 
   /* ---------- Catálogo de datos ---------- */
@@ -15,7 +15,7 @@
     "abrigo-bruma": {
       name: "Abrigo Bruma",
       category: "Abrigos",
-      price: 289,
+      price: 1935000,
       meta: "Lana virgen reciclada · Crudo",
       image: "assets/img/products/abrigo-bruma.webp",
       badge: "Nuevo",
@@ -26,28 +26,28 @@
         { name: "Arena", hex: "#c9b69a" }
       ],
       composition: "80 % lana virgen reciclada, 20 % poliamida reciclada. Forro: 100 % cupro. Limpieza en seco.",
-      made: "Taller de Guimarães, Portugal. Serie de 120 unidades."
+      made: "Taller de Encarnación, Paraguay. Serie de 120 unidades."
     },
     "blazer-sombra": {
       name: "Blazer Sombra",
       category: "Sastrería",
-      price: 235,
-      meta: "Lana fría italiana · Arena",
+      price: 1575000,
+      meta: "Lana fría premium · Arena",
       image: "assets/img/products/blazer-sombra.webp",
       badge: "Últimas unidades",
-      desc: "Blazer de hombro suave en lana fría italiana. Forrada solo en la espalda para que respire, con dos botones de corozo y bolsillos de plastrón. Formal sin rigidez.",
+      desc: "Blazer de hombro suave en lana fría premium. Forrada solo en la espalda para que respire, con dos botones de corozo y bolsillos de plastrón. Formal sin rigidez.",
       sizes: ["XS", "S", "M", "L"],
       colors: [
         { name: "Arena", hex: "#c9b69a" },
         { name: "Tinta", hex: "#2b2925" }
       ],
       composition: "98 % lana virgen, 2 % elastano. Forro parcial: 100 % viscosa. Limpieza en seco.",
-      made: "Taller de Béjar, España. Serie de 90 unidades."
+      made: "Taller de Itauguá, Paraguay. Serie de 90 unidades."
     },
     "cardigan-duna": {
       name: "Cárdigan Duna",
       category: "Punto",
-      price: 149,
+      price: 1000000,
       meta: "Merino extrafino · Crudo",
       image: "assets/img/products/cardigan-duna.webp",
       badge: "Nuevo",
@@ -59,12 +59,12 @@
         { name: "Niebla", hex: "#9aa0a6" }
       ],
       composition: "100 % lana merino extrafina (RWS). Lavar a mano en frío y secar en horizontal.",
-      made: "Taller de Guimarães, Portugal. Serie de 150 unidades."
+      made: "Taller de Encarnación, Paraguay. Serie de 150 unidades."
     },
     "camisa-alba": {
       name: "Camisa Alba",
       category: "Camisas",
-      price: 98,
+      price: 655000,
       meta: "Lino lavado · Crudo",
       image: "assets/img/products/camisa-alba.webp",
       badge: "",
@@ -74,13 +74,13 @@
         { name: "Crudo", hex: "#efe8db" },
         { name: "Terracota", hex: "#d8a88f" }
       ],
-      composition: "100 % lino europeo (European Flax®). Lavar a 30° y secar al aire.",
-      made: "Taller de Porto, Portugal. Serie de 140 unidades."
+      composition: "100 % lino natural. Lavar a 30° y secar al aire.",
+      made: "Taller de Yataity, Paraguay. Serie de 140 unidades."
     },
     "pantalon-vega": {
       name: "Pantalón Vega",
       category: "Pantalones",
-      price: 119,
+      price: 795000,
       meta: "Algodón orgánico · Arena",
       image: "assets/img/products/pantalon-vega.webp",
       badge: "",
@@ -91,68 +91,68 @@
         { name: "Tinta", hex: "#2b2925" }
       ],
       composition: "98 % algodón orgánico (GOTS), 2 % elastano reciclado. Lavar a 30°.",
-      made: "Taller de Madrid, España. Serie de 130 unidades."
+      made: "Taller de Asunción, Paraguay. Serie de 130 unidades."
     },
     "vestido-marea": {
       name: "Vestido Marea",
       category: "Vestidos y faldas",
-      price: 195,
+      price: 1305000,
       meta: "Lino y viscosa · Oliva",
       image: "assets/img/products/vestido-marea.webp",
       badge: "Edición limitada",
       desc: "Vestido midi de lino y viscosa con escote cruzado y falda con vuelo. Pensado para una boda de día, una cena de verano y todo lo que quede en medio.",
       sizes: ["XS", "S", "M", "L"],
       colors: [{ name: "Oliva", hex: "#6b7055" }],
-      composition: "55 % lino europeo, 45 % viscosa LENZING™ ECOVERO™. Lavar a mano o en frío.",
-      made: "Taller de Porto, Portugal. Serie de 90 unidades."
+      composition: "55 % lino natural, 45 % viscosa LENZING™ ECOVERO™. Lavar a mano o en frío.",
+      made: "Taller de Yataity, Paraguay. Serie de 90 unidades."
     },
     "falda-lienzo": {
       name: "Falda Lienzo",
       category: "Vestidos y faldas",
-      price: 89,
-      meta: "Lino europeo · Arena",
+      price: 595000,
+      meta: "Lino natural · Arena",
       image: "assets/img/products/falda-lienzo.webp",
       badge: "",
-      desc: "Falda midi de lino europeo con tabla frontal y cierre lateral invisible. Cae limpia, no se pega y combina con todo lo que ya tienes en el armario.",
+      desc: "Falda midi de lino natural con tabla frontal y cierre lateral invisible. Cae limpia, no se pega y combina con todo lo que ya tienes en el armario.",
       sizes: ["XS", "S", "M", "L"],
       colors: [
         { name: "Arena", hex: "#c9b69a" },
         { name: "Crudo", hex: "#efe8db" }
       ],
-      composition: "100 % lino europeo (European Flax®). Lavar a 30° y planchar ligeramente húmeda.",
-      made: "Taller de Porto, Portugal. Serie de 110 unidades."
+      composition: "100 % lino natural. Lavar a 30° y planchar ligeramente húmeda.",
+      made: "Taller de Yataity, Paraguay. Serie de 110 unidades."
     },
     "bufanda-sierra": {
       name: "Bufanda Sierra",
       category: "Accesorios",
-      price: 65,
+      price: 435000,
       meta: "Lana merino · Arcilla",
       image: "assets/img/products/bufanda-sierra.webp",
       badge: "",
-      desc: "Bufanda de lana merino con flecos anudados a mano. Tejida en pequeñas series en Béjar, lo bastante larga para dos vueltas y lo bastante ligera para no agobiar.",
+      desc: "Bufanda de lana merino con flecos anudados a mano. Tejida en pequeñas series en Itauguá, lo bastante larga para dos vueltas y lo bastante ligera para no agobiar.",
       sizes: ["Única"],
       colors: [
         { name: "Arcilla", hex: "#b56a4b" },
         { name: "Malva", hex: "#c7b0bb" }
       ],
       composition: "100 % lana merino (RWS). Lavar a mano en frío con jabón neutro.",
-      made: "Taller de Béjar, España. Serie de 150 unidades."
+      made: "Taller de Itauguá, Paraguay. Serie de 150 unidades."
     },
     "bolso-tierra": {
       name: "Bolso Tierra",
       category: "Accesorios",
-      price: 189,
+      price: 1265000,
       meta: "Piel vegetal · Arcilla",
       image: "assets/img/products/bolso-tierra.webp",
       badge: "Edición limitada",
-      desc: "Bolso bandolera de piel de curtido vegetal, con cierre magnético y bolsillo interior. Hecho en Ubrique, en una serie corta. La correa se ajusta para cruzarlo o llevarlo al hombro.",
+      desc: "Bolso bandolera de piel de curtido vegetal, con cierre magnético y bolsillo interior. Hecho en Luque, en una serie corta. La correa se ajusta para cruzarlo o llevarlo al hombro.",
       sizes: ["Única"],
       colors: [
         { name: "Arcilla", hex: "#b56a4b" },
         { name: "Tinta", hex: "#2b2925" }
       ],
       composition: "100 % piel de vacuno de curtido vegetal. Tratar con cera neutra dos veces al año.",
-      made: "Taller de Ubrique, España. Serie de 80 unidades."
+      made: "Taller de Luque, Paraguay. Serie de 80 unidades."
     }
   };
 
@@ -180,7 +180,7 @@
   if (!Array.isArray(cart)) cart = [];
   if (!Array.isArray(wishlist)) wishlist = [];
 
-  const FREE_SHIPPING = 120;
+  const FREE_SHIPPING = 805000;
 
   /* ---------- Utilidades de interfaz ---------- */
   const allDialogs = $$("dialog");
@@ -708,7 +708,7 @@
 
   function checkoutTotals() {
     const subtotal = cartSubtotal();
-    const shipping = subtotal >= FREE_SHIPPING || subtotal === 0 ? 0 : 4.95;
+    const shipping = subtotal >= FREE_SHIPPING || subtotal === 0 ? 0 : 33000;
     return { subtotal, shipping, total: subtotal + shipping };
   }
 

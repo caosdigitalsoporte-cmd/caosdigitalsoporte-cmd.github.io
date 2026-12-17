@@ -410,7 +410,7 @@
     const submitButton = $('button[type="submit"]', form);
     const originalButtonMarkup = submitButton ? submitButton.innerHTML : '';
     const dateInput = form.querySelector('#fecha');
-    const phoneRegex = /^[6789]\d{8}$/;
+    const phoneRegex = /^(?:09\d{8}|(?:\+?595)9\d{8})$/;
 
     const getField = (name) => form.elements.namedItem(name);
 
@@ -460,8 +460,8 @@
       const privacy = getField('privacidad');
 
       if (name.length < 2) mark('nombre', 'Dinos cómo te llamas.');
-      if (!phoneRegex.test(phone.replace(/[\s.\-()]/g, '').replace(/^(\+34|0034)/, ''))) {
-        mark('telefono', 'Escribe un teléfono válido de 9 dígitos.');
+      if (!phoneRegex.test(phone.replace(/[\s.\-()]/g, ''))) {
+        mark('telefono', 'Escribe un teléfono paraguayo válido (por ejemplo, 0981 123 456).');
       }
       if (car.length < 2) mark('coche', 'Indica la marca y el modelo de tu coche.');
       if (!service) mark('servicio', 'Elige el servicio que necesitas.');
@@ -481,9 +481,6 @@
 
       const data = new FormData(form);
       const firstName = String(data.get('nombre') || '').trim().split(/\s+/)[0] || 'vecino';
-      const service = String(data.get('servicio') || '');
-      const car = String(data.get('coche') || '').trim();
-      const date = String(data.get('fecha') || '');
 
       if (submitButton) {
         submitButton.disabled = true;
@@ -493,16 +490,6 @@
       window.setTimeout(() => {
         const successName = $('[data-success-name]', successPanel);
         if (successName) successName.textContent = firstName;
-
-        const waLink = $('[data-success-wa]', successPanel);
-        if (waLink) {
-          let message = 'Hola, soy ' + firstName + '. Acabo de pedir cita en Taller Norte';
-          if (service) message += ' para ' + service.toLowerCase();
-          if (car) message += ' (coche: ' + car + ')';
-          if (date) message += '. Fecha orientativa: ' + date;
-          message += '.';
-          waLink.href = 'https://wa.me/34655219044?text=' + encodeURIComponent(message);
-        }
 
         form.hidden = true;
         successPanel.hidden = false;
