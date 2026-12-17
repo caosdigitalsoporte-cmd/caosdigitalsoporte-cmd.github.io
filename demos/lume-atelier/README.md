@@ -1,9 +1,10 @@
 # Lume Atelier — Vestir despacio
 
-Demostración de tienda de ropa *slow fashion* con sede ficticia en Madrid. El objetivo no era hacer «una web de ejemplo», sino una tienda que se sintiera real: editorial, táctil, rápida y cuidada hasta el último detalle.
+Demostración de tienda de ropa *slow fashion* con sede ficticia en Asunción (Paraguay). El objetivo no era hacer «una web de ejemplo», sino una tienda que se sintiera real: editorial, táctil, rápida y cuidada hasta el último detalle.
 
 **Marca:** Lume Atelier
-**Concepto:** prendas atemporales de lino, lana y algodón, producidas en pequeños talleres de España y Portugal.
+**Concepto:** prendas atemporales de lino, lana y algodón, producidas en pequeños talleres de Paraguay.
+**Precios:** en guaraníes (Gs.), con formato `Gs. 1.935.000`.
 **Cliente:** demostración de Digital Caos.
 
 ---
@@ -64,7 +65,7 @@ lume-atelier/
 
 - Filtros por categoría, ordenación y contador de resultados.
 - Vista rápida en diálogo nativo con selección de talla, color y cantidad.
-- Bolsa lateral persistente en `localStorage`, con edición de cantidades y envío gratis a partir de 120 €.
+- Bolsa lateral persistente en `localStorage`, con edición de cantidades y envío gratis a partir de Gs. 805.000.
 - Lista de guardados con contador y diálogo propio.
 - Buscador interno por nombre, categoría, material y descripción.
 - Checkout simulado con validación, resumen y número de pedido.
@@ -81,7 +82,7 @@ lume-atelier/
 
 ## Datos ficticios
 
-La marca, las direcciones, los teléfonos, los correos y las opiniones son inventados. El checkout no procesa pagos reales. La web se publica únicamente como demostración de diseño y desarrollo.
+La marca, la dirección y las opiniones son inventados. La tienda no publica teléfonos ni correos de contacto: cualquier consulta se canaliza a través de las secciones de la propia web. El checkout no procesa pagos reales. La web se publica únicamente como demostración de diseño y desarrollo.
 
 ---
 

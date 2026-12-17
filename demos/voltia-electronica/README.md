@@ -43,7 +43,7 @@ voltia-electronica/
     │   └── main.js         Catálogo, carrito e interacciones
     └── img/
         ├── products/       Packshots de producto
-        ├── mapa-voltia.jpg
+        ├── mapa-voltia.jpg    (respaldo; el mapa visible es un SVG en index.html)
         ├── og-cover.jpg
         └── apple-touch-icon.png
 ```
@@ -61,11 +61,11 @@ voltia-electronica/
 ## Interacciones
 
 - **Catálogo:** 20 productos (audio, móviles, portátiles, tablets, wearables,
-  gaming, teclados y monitores) con precios con IVA incluido, stock, plazos de
+  gaming, teclados y monitores) con precios en guaraníes (Gs.) con IVA incluido, stock, plazos de
   entrega, filtros por categoría y oferta, búsqueda con sinónimos, orden por
   precio/valoración y estado vacío.
 - **Compra demo:** vista rápida, carrito persistente en `localStorage`
-  (`voltia_cart_v1`), control de cantidades, envío gratis desde 49 €, umbral de
+  (`voltia_cart_v2`), control de cantidades, envío gratis desde Gs. 330.000, umbral de
   envío visible y checkout simulado.
 - **Oferta relámpago:** precio con descuento, cuenta atrás hasta medianoche y
   unidad de oferta independiente en el carrito.
@@ -75,7 +75,7 @@ voltia-electronica/
   (sin violaciones WCAG A/AA).
 
 No hay servidor, pagos ni envío de formularios: todo es una demostración. El
-carrito y el consentimiento se guardan solo en el navegador (`voltia_cart_v1` y
+carrito y el consentimiento se guardan solo en el navegador (`voltia_cart_v2` y
 `voltia_cookie_consent_v1`).
 
 ## Diseño
@@ -89,7 +89,7 @@ carrito y el consentimiento se guardan solo en el navegador (`voltia_cart_v1` y
 
 ## Datos ficticios
 
-La marca, la dirección, los teléfonos, los precios y las opiniones son
+La marca, la dirección, los precios y las opiniones son
 inventados. El checkout no procesa pagos reales. La web se publica únicamente
 como demostración de diseño y desarrollo.
 
